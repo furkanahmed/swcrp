@@ -5,6 +5,7 @@ import Image from "next/image";
 import CategoryDetailsModal from "@/components/admin/CategoryDetailsModal";
 import CategoryFormModal from "@/components/admin/CategoryFormModal";
 import DeleteCategoryModal from "@/components/admin/DeleteCategoryModal";
+import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import type { Category, CategoryPagination } from "@/types/category";
 
@@ -132,8 +133,6 @@ export default function AdminCategoriesPage() {
     reload(nextPage);
   }
 
-  const firstItem = pagination.total === 0 ? 0 : (pagination.page - 1) * pagination.limit + 1;
-  const lastItem = Math.min(pagination.page * pagination.limit, pagination.total);
   const hasActiveFilters = search.trim() !== "" || statusFilter !== "all";
 
   function clearFilters() {
@@ -401,55 +400,15 @@ export default function AdminCategoriesPage() {
               </table>
             </div>
 
-            <div className="flex flex-col gap-3 border-t border-base-300 p-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-base-content/70">
-                {pagination.total === 0
-                  ? "Showing 0 categories"
-                  : `Showing ${firstItem}–${lastItem} of ${pagination.total}`}
-              </p>
-
-              <nav aria-label="Categories pagination" className="flex items-center gap-2">
-                <div className="join">
-                  <button
-                    type="button"
-                    className="btn join-item btn-sm"
-                    onClick={() => setPage((current) => Math.max(1, current - 1))}
-                    disabled={loading || pagination.page <= 1}
-                    aria-label="Previous page"
-                  >
-                    Prev
-                  </button>
-                  {Array.from({ length: pagination.totalPages }, (_, index) => index + 1).map(
-                    (pageNumber) => (
-                      <button
-                        key={pageNumber}
-                        type="button"
-                        className={`btn join-item btn-sm ${
-                          pageNumber === pagination.page ? "btn-primary" : ""
-                        }`}
-                        onClick={() => setPage(pageNumber)}
-                        disabled={loading}
-                        aria-label={`Page ${pageNumber}`}
-                        aria-current={pageNumber === pagination.page ? "page" : undefined}
-                      >
-                        {pageNumber}
-                      </button>
-                    )
-                  )}
-                  <button
-                    type="button"
-                    className="btn join-item btn-sm"
-                    onClick={() =>
-                      setPage((current) => Math.min(pagination.totalPages, current + 1))
-                    }
-                    disabled={loading || pagination.page >= pagination.totalPages}
-                    aria-label="Next page"
-                  >
-                    Next
-                  </button>
-                </div>
-              </nav>
-            </div>
+            <TablePagination
+              page={pagination.page}
+              limit={pagination.limit}
+              total={pagination.total}
+              totalPages={pagination.totalPages}
+              itemLabel="categories"
+              loading={loading}
+              onPageChange={setPage}
+            />
           </div>
         </section>
       </main>

@@ -1,3 +1,5 @@
+import type { Pagination } from "./pagination";
+
 export interface Category {
   _id: string;
   name: string;
@@ -10,9 +12,4 @@ export interface Category {
   updatedAt: string;
 }
 
-export interface CategoryPagination {
-  page: number;
-  limit: number;
-  total: number;
-  totalPages: number;
-}
+export type CategoryPagination = Pagination;
