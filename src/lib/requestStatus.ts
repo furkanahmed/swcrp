@@ -10,6 +10,9 @@ const STATUS_BADGE_CLASS: Record<string, string> = {
   PAID: "badge-success",
   COMPLETED: "badge-success",
   CANCELLED: "badge-error",
+  UNPAID: "badge-warning",
+  PENDING: "badge-warning",
+  FAILED: "badge-error",
 };
 
 export function requestStatusBadgeClass(status: string): string {
