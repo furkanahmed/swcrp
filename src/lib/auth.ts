@@ -34,6 +34,9 @@ export const auth = betterAuth({
       // so a default keeps Google sign-in working (Better Auth applies the
       // default in the JS layer; MongoDB stores the value normally).
       phone: { type: "string", required: true, defaultValue: "NOT_PROVIDED" },
+      // Account active flag used by the Express backend. Users cannot set it
+      // themselves (input: false); only Admin management changes it later.
+      active: { type: "boolean", required: false, defaultValue: true, input: false },
     },
   },
   plugins: [
