@@ -33,3 +33,72 @@ export interface AssignedRequest {
     email: string;
   } | null;
 }
+
+export interface OperatorRequestCategory {
+  category: string;
+  name: string;
+  image: string;
+  unitPrice: number;
+  estimatedWeight: number;
+  actualWeight: number | null;
+  description: string;
+  wasteImage: string;
+  notes: string;
+}
+
+export interface OperatorRequestListItem {
+  _id: string;
+  requestNumber: string;
+  status: string;
+  paymentStatus: string;
+  areaName: string;
+  pickupAddress: string;
+  preferredDate: string;
+  preferredTimeSlot: string;
+  scheduledDate: string | null;
+  scheduledTimeSlot: string;
+  estimatedFee: number;
+  finalFee: number | null;
+  createdAt: string;
+  customer: {
+    name: string;
+    email: string;
+    phone: string;
+  } | null;
+  totalEstimatedWeight: number;
+  totalActualWeight: number | null;
+}
+
+export interface OperatorRequestDetails {
+  _id: string;
+  requestNumber: string;
+  status: string;
+  paymentStatus: string;
+  estimatedFee: number;
+  finalFee: number | null;
+  areaName: string;
+  pickupAddress: string;
+  preferredDate: string;
+  preferredTimeSlot: string;
+  instructions: string;
+  categories: OperatorRequestCategory[];
+  estimatedTotalWeight: number;
+  actualTotalWeight: number | null;
+  scheduledDate: string | null;
+  scheduledTimeSlot: string;
+  collectionDate: string | null;
+  collectionProofImage: string;
+  collectionNotes: string;
+  statusHistory: {
+    status: string;
+    changedAt: string;
+    note: string;
+  }[];
+  customer: {
+    name: string;
+    email: string;
+    phone: string;
+  } | null;
+  createdAt: string;
+  updatedAt: string;
+}
