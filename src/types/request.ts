@@ -115,3 +115,77 @@ export interface CreatedRequest {
   categories: RequestCategorySnapshot[];
   createdAt: string;
 }
+
+export interface AdminRequestListItem {
+  _id: string;
+  requestNumber: string;
+  status: RequestStatus;
+  paymentStatus: PaymentStatus;
+  estimatedFee: number;
+  finalFee: number | null;
+  areaName: string;
+  pickupAddress: string;
+  preferredDate: string;
+  preferredTimeSlot: string;
+  scheduledDate: string | null;
+  scheduledTimeSlot: string;
+  createdAt: string;
+  customer: { name: string; email: string; phone: string } | null;
+  assignedOperator: { name: string } | null;
+  totalEstimatedWeight: number;
+  totalActualWeight: number | null;
+}
+
+export interface AdminRequestDetails {
+  _id: string;
+  requestNumber: string;
+  status: RequestStatus;
+  paymentStatus: PaymentStatus;
+  estimatedFee: number;
+  finalFee: number | null;
+  areaName: string;
+  pickupAddress: string;
+  preferredDate: string;
+  preferredTimeSlot: string;
+  instructions: string;
+  categories: (RequestCategorySnapshot & {
+    actualWeight: number | null;
+    notes: string;
+  })[];
+  estimatedTotalWeight: number;
+  actualTotalWeight: number | null;
+  scheduledDate: string | null;
+  scheduledTimeSlot: string;
+  collectionDate: string | null;
+  collectionProofImage: string;
+  collectionNotes: string;
+  rejectionReason: string;
+  cancelledAt: string | null;
+  statusHistory: { status: RequestStatus; changedAt: string; note: string }[];
+  createdAt: string;
+  updatedAt: string;
+  customer: { _id: string; name: string; email: string; phone: string } | null;
+  assignedOperator: {
+    _id: string;
+    name: string;
+    email: string;
+    phone: string;
+    active: boolean;
+  } | null;
+  payment: {
+    _id: string;
+    sessionId: string;
+    transactionId: string;
+    amount: number;
+    method: string;
+    status: PaymentStatus;
+    failureReason: string;
+    paidAt: string | null;
+    createdAt: string;
+  } | null;
+  recycling: {
+    records: RecyclingSummaryRecord[];
+    totalRecyclableWeight: number;
+    totalNonRecyclableWeight: number;
+  };
+}
