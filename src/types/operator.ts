@@ -5,6 +5,28 @@ export interface OperatorStats {
   totalCollectedWeight: number;
 }
 
+export interface OperatorOverview {
+  totalAssignedRequests: number;
+  newAssignedRequests: number;
+  scheduledPickups: number;
+  collectedRequests: number;
+  completedRequests: number;
+  totalCollectedWasteWeight: number;
+  categoryDistribution: {
+    category: string;
+    totalWeight: number;
+  }[];
+  monthlyCollectionStats: {
+    month: string;
+    collectedRequests: number;
+    completedRequests: number;
+  }[];
+  monthlyWasteWeight: {
+    month: string;
+    totalWeight: number;
+  }[];
+}
+
 export interface Operator {
   _id: string;
   name: string;
