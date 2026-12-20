@@ -93,7 +93,12 @@ export default function OperatorRequestsPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             EcoCollect Operator
           </p>
-          <h1 className="mt-1 text-2xl font-semibold">My Assigned Requests</h1>
+          <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+            <h1 className="text-2xl font-semibold">My Assigned Requests</h1>
+            <Link className="link text-sm" href="/operator/recycling">
+              Recycling queue →
+            </Link>
+          </div>
           <p className="mt-1 text-sm text-base-content/70">
             Schedule and collect only the requests assigned to you.
           </p>

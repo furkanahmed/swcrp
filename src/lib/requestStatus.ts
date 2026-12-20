@@ -12,6 +12,7 @@ const STATUS_BADGE_CLASS: Record<string, string> = {
   CANCELLED: "badge-error",
   UNPAID: "badge-warning",
   PENDING: "badge-warning",
+  PROCESSED: "badge-success",
   FAILED: "badge-error",
 };
 

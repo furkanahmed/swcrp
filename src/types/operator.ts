@@ -95,6 +95,8 @@ export interface OperatorRequestDetails {
     changedAt: string;
     note: string;
   }[];
+  recycling: OperatorRecyclingSummary;
+  recyclingCenters: RecyclingCenterOption[];
   customer: {
     name: string;
     email: string;
@@ -102,4 +104,55 @@ export interface OperatorRequestDetails {
   } | null;
   createdAt: string;
   updatedAt: string;
+}
+
+export type ProcessingStatus = "PENDING" | "PROCESSED";
+
+export interface RecyclingCenterOption {
+  _id: string;
+  name: string;
+}
+
+export interface OperatorRecyclingRecord {
+  _id: string;
+  category: string;
+  categoryName: string;
+  actualWeight: number;
+  recyclableWeight: number;
+  nonRecyclableWeight: number;
+  recyclingCenter: { _id: string; name: string } | null;
+  notes: string;
+  processingStatus: ProcessingStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface OperatorRecyclingSummary {
+  records: OperatorRecyclingRecord[];
+  totalRecyclableWeight: number;
+  totalNonRecyclableWeight: number;
+  processedCategories: number;
+  totalCategories: number;
+}
+
+export interface OperatorRecyclingListItem {
+  _id: string;
+  requestNumber: string;
+  status: string;
+  paymentStatus: string;
+  areaName: string;
+  pickupAddress: string;
+  preferredDate: string;
+  scheduledDate: string | null;
+  collectionDate: string | null;
+  finalFee: number | null;
+  createdAt: string;
+  customer: {
+    name: string;
+    email: string;
+    phone: string;
+  } | null;
+  totalActualWeight: number | null;
+  processedCategories: number;
+  totalCategories: number;
 }

@@ -339,9 +339,16 @@ export default function AdminRequestDetailsContent({ requestId }: { requestId: s
                   <div className="mt-3 space-y-2">
                     {request.recycling.records.map((record) => (
                       <div key={record._id} className="rounded-lg border border-base-300 p-3 text-sm">
-                        <p className="font-medium">{record.categoryName}</p>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="font-medium">{record.categoryName}</p>
+                          <span className={`badge badge-sm ${requestStatusBadgeClass(record.processingStatus)}`}>
+                            {requestStatusLabel(record.processingStatus)}
+                          </span>
+                        </div>
+                        <p className="mt-1">Collected: {record.actualWeight} kg</p>
                         <p>{record.recyclableWeight} kg recyclable · {record.nonRecyclableWeight} kg non-recyclable</p>
                         {record.recyclingCenter && <p>Center: {record.recyclingCenter}</p>}
+                        {record.notes && <p className="whitespace-pre-wrap">Notes: {record.notes}</p>}
                       </div>
                     ))}
                   </div>
