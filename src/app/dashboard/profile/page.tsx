@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import { apiFetch } from "@/lib/api";
 
 interface CustomerProfile {
@@ -182,9 +183,12 @@ export default function CustomerProfilePage() {
               View and update your customer profile.
             </p>
           </div>
-          <Link href="/dashboard" prefetch={false} className="btn btn-outline btn-sm sm:self-start">
-            Back to dashboard
-          </Link>
+          <div className="flex items-center gap-2 sm:self-start">
+            <Link href="/dashboard" prefetch={false} className="btn btn-outline btn-sm">
+              Back to dashboard
+            </Link>
+            <NotificationBell />
+          </div>
         </div>
       </header>
 

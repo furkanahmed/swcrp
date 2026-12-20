@@ -5,6 +5,7 @@ import Image from "next/image";
 import CategoryDetailsModal from "@/components/admin/CategoryDetailsModal";
 import CategoryFormModal from "@/components/admin/CategoryFormModal";
 import DeleteCategoryModal from "@/components/admin/DeleteCategoryModal";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import type { Category, CategoryPagination } from "@/types/category";
@@ -154,9 +155,12 @@ export default function AdminCategoriesPage() {
               Manage the waste categories customers can request for pickup.
             </p>
           </div>
-          <button type="button" className="btn btn-primary sm:self-start" onClick={openCreateModal}>
-            + Add category
-          </button>
+          <div className="flex items-center gap-2 sm:self-start">
+            <button type="button" className="btn btn-primary" onClick={openCreateModal}>
+              + Add category
+            </button>
+            <NotificationBell />
+          </div>
         </div>
       </header>
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import Modal from "@/components/ui/Modal";
 import { apiFetch } from "@/lib/api";
 import {
@@ -168,9 +169,12 @@ export default function AdminRequestDetailsContent({ requestId }: { requestId: s
             </p>
             <h1 className="mt-1 font-mono text-2xl font-semibold">{request.requestNumber}</h1>
           </div>
-          <Link href="/admin/requests" prefetch={false} className="btn btn-outline btn-sm">
-            Back to requests
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href="/admin/requests" prefetch={false} className="btn btn-outline btn-sm">
+              Back to requests
+            </Link>
+            <NotificationBell />
+          </div>
         </div>
       </header>
 

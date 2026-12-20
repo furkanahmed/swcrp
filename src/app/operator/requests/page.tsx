@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import { formatDateOnly } from "@/lib/requestValidation";
@@ -90,9 +91,12 @@ export default function OperatorRequestsPage() {
     <main className="min-h-screen bg-base-200">
       <header className="border-b border-base-300 bg-base-100">
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            EcoCollect Operator
-          </p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              EcoCollect Operator
+            </p>
+            <NotificationBell />
+          </div>
           <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
             <h1 className="text-2xl font-semibold">My Assigned Requests</h1>
             <Link className="link text-sm" href="/operator/recycling">

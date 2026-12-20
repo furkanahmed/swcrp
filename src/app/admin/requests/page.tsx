@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import {
@@ -91,14 +92,17 @@ export default function AdminRequestsPage() {
   return (
     <div className="min-h-screen bg-base-200">
       <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
-          <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            EcoCollect Admin
-          </p>
-          <h1 className="mt-1 text-2xl font-semibold">Collection Requests</h1>
-          <p className="mt-1 text-sm text-base-content/70">
-            Review, approve, reject, reassign, and cancel collection requests.
-          </p>
+        <div className="mx-auto flex max-w-7xl items-start justify-between gap-3 px-4 py-5 sm:px-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              EcoCollect Admin
+            </p>
+            <h1 className="mt-1 text-2xl font-semibold">Collection Requests</h1>
+            <p className="mt-1 text-sm text-base-content/70">
+              Review, approve, reject, reassign, and cancel collection requests.
+            </p>
+          </div>
+          <NotificationBell />
         </div>
       </header>
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import {
@@ -119,7 +120,7 @@ export default function CustomerRequestsPage() {
               Review request progress, pickup details, and payment status.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 sm:self-start">
+          <div className="flex flex-wrap items-center gap-2 sm:self-start">
             <Link href="/dashboard" prefetch={false} className="btn btn-outline btn-sm">
               Back to dashboard
             </Link>
@@ -129,6 +130,7 @@ export default function CustomerRequestsPage() {
             <Link href="/dashboard/request-pickup" prefetch={false} className="btn btn-primary btn-sm">
               Request pickup
             </Link>
+            <NotificationBell />
           </div>
         </div>
       </header>

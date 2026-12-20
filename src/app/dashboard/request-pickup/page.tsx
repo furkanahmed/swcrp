@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import RequestPickupForm from "@/components/customer/RequestPickupForm";
+import NotificationBell from "@/components/notifications/NotificationBell";
 
 export default function RequestPickupPage() {
   // Remounting the form gives "Create another request" a completely clean
@@ -22,13 +23,14 @@ export default function RequestPickupPage() {
               Create a waste collection request in five simple steps.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 sm:self-start">
+          <div className="flex flex-wrap items-center gap-2 sm:self-start">
             <Link href="/dashboard" prefetch={false} className="btn btn-outline btn-sm">
               Back to dashboard
             </Link>
             <Link href="/dashboard/requests" prefetch={false} className="btn btn-outline btn-sm">
               My requests
             </Link>
+            <NotificationBell />
           </div>
         </div>
       </header>

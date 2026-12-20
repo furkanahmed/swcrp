@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import Modal from "@/components/ui/Modal";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
@@ -141,13 +142,14 @@ export default function CustomerPaymentsPage() {
               Review your payment attempts, receipts, and verification status.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 sm:self-start">
+          <div className="flex flex-wrap items-center gap-2 sm:self-start">
             <Link href="/dashboard" prefetch={false} className="btn btn-outline btn-sm">
               Back to dashboard
             </Link>
             <Link href="/dashboard/requests" prefetch={false} className="btn btn-outline btn-sm">
               My requests
             </Link>
+            <NotificationBell />
           </div>
         </div>
       </header>

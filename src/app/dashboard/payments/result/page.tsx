@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import { apiFetch } from "@/lib/api";
 import { requestStatusBadgeClass, requestStatusLabel } from "@/lib/requestStatus";
 import { formatMoney } from "@/lib/requestValidation";
@@ -157,9 +158,12 @@ function PaymentResultContent() {
             </p>
             <h1 className="mt-1 text-2xl font-semibold">Payment result</h1>
           </div>
-          <Link href="/dashboard/payments" prefetch={false} className="btn btn-outline btn-sm sm:self-start">
-            Payment history
-          </Link>
+          <div className="flex items-center gap-2 sm:self-start">
+            <Link href="/dashboard/payments" prefetch={false} className="btn btn-outline btn-sm">
+              Payment history
+            </Link>
+            <NotificationBell />
+          </div>
         </div>
       </header>
 

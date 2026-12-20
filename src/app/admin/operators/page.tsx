@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import DeleteOperatorModal from "@/components/admin/DeleteOperatorModal";
 import OperatorDetailsModal from "@/components/admin/OperatorDetailsModal";
 import OperatorFormModal from "@/components/admin/OperatorFormModal";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import type { Operator } from "@/types/operator";
@@ -196,9 +197,12 @@ export default function AdminOperatorsPage() {
               Create and manage operator accounts for waste collection requests.
             </p>
           </div>
-          <button type="button" className="btn btn-primary sm:self-start" onClick={openCreateModal}>
-            + Add operator
-          </button>
+          <div className="flex items-center gap-2 sm:self-start">
+            <button type="button" className="btn btn-primary" onClick={openCreateModal}>
+              + Add operator
+            </button>
+            <NotificationBell />
+          </div>
         </div>
       </header>
 

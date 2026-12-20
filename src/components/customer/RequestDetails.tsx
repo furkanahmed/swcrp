@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import CancelRequestModal from "@/components/customer/CancelRequestModal";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import { apiFetch } from "@/lib/api";
 import {
   canCancelRequest,
@@ -182,7 +183,7 @@ export default function RequestDetails({ requestId }: RequestDetailsProps) {
               {request?.requestNumber ?? "Collection request"}
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 sm:self-start">
+          <div className="flex flex-wrap items-center gap-2 sm:self-start">
             <Link href="/dashboard/requests" prefetch={false} className="btn btn-outline btn-sm">
               Back to my requests
             </Link>
@@ -202,6 +203,7 @@ export default function RequestDetails({ requestId }: RequestDetailsProps) {
                 Cancel request
               </button>
             )}
+            <NotificationBell />
           </div>
         </div>
       </header>

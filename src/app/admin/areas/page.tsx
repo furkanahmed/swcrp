@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import AreaDetailsModal from "@/components/admin/AreaDetailsModal";
 import AreaFormModal from "@/components/admin/AreaFormModal";
 import DeleteAreaModal from "@/components/admin/DeleteAreaModal";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import type { Area } from "@/types/area";
@@ -155,9 +156,12 @@ export default function AdminAreasPage() {
               Manage the service areas where customers can request waste pickup.
             </p>
           </div>
-          <button type="button" className="btn btn-primary sm:self-start" onClick={openCreateModal}>
-            + Add area
-          </button>
+          <div className="flex items-center gap-2 sm:self-start">
+            <button type="button" className="btn btn-primary" onClick={openCreateModal}>
+              + Add area
+            </button>
+            <NotificationBell />
+          </div>
         </div>
       </header>
 

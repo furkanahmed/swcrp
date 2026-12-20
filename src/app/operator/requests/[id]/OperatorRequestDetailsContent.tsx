@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import OperatorRecyclingSection from "@/components/operator/OperatorRecyclingSection";
 import { apiFetch } from "@/lib/api";
 import {
@@ -317,12 +318,15 @@ export default function OperatorRequestDetailsContent({
       <header className="border-b border-base-300 bg-base-100">
         <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <Link className="link text-sm" href="/operator/requests">
-              ← My assigned requests
-            </Link>
-            <Link className="link text-sm" href="/operator/recycling">
-              Recycling queue →
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link className="link text-sm" href="/operator/requests">
+                ← My assigned requests
+              </Link>
+              <Link className="link text-sm" href="/operator/recycling">
+                Recycling queue →
+              </Link>
+            </div>
+            <NotificationBell />
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <h1 className="text-2xl font-semibold">{request.requestNumber}</h1>
