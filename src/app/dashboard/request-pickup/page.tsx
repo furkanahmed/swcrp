@@ -22,9 +22,14 @@ export default function RequestPickupPage() {
               Create a waste collection request in five simple steps.
             </p>
           </div>
-          <Link href="/dashboard" prefetch={false} className="btn btn-outline btn-sm sm:self-start">
-            Back to dashboard
-          </Link>
+          <div className="flex flex-wrap gap-2 sm:self-start">
+            <Link href="/dashboard" prefetch={false} className="btn btn-outline btn-sm">
+              Back to dashboard
+            </Link>
+            <Link href="/dashboard/requests" prefetch={false} className="btn btn-outline btn-sm">
+              My requests
+            </Link>
+          </div>
         </div>
       </header>
 

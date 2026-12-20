@@ -123,6 +123,9 @@ export default function CustomerRequestsPage() {
             <Link href="/dashboard" prefetch={false} className="btn btn-outline btn-sm">
               Back to dashboard
             </Link>
+            <Link href="/dashboard/payments" prefetch={false} className="btn btn-outline btn-sm">
+              Payment history
+            </Link>
             <Link href="/dashboard/request-pickup" prefetch={false} className="btn btn-primary btn-sm">
               Request pickup
             </Link>

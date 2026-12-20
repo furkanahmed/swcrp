@@ -140,7 +140,7 @@ export function roundMoney(value: number): number {
 }
 
 export function formatMoney(value: number): string {
-  return roundMoney(value).toFixed(2);
+  return `$${roundMoney(value).toFixed(2)} USD`;
 }
 
 export function calculateEstimatedFee(

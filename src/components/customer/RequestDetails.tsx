@@ -12,6 +12,7 @@ import {
   requestStatusLabel,
 } from "@/lib/requestStatus";
 import { formatDateOnly, formatMoney, timeSlotLabel } from "@/lib/requestValidation";
+import type { PaymentCheckoutResponse } from "@/types/payment";
 import type { RequestDetailsData } from "@/types/request";
 
 interface RequestDetailsProps {
@@ -57,6 +58,8 @@ export default function RequestDetails({ requestId }: RequestDetailsProps) {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelPending, setCancelPending] = useState(false);
   const [cancelError, setCancelError] = useState("");
+  const [payPending, setPayPending] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
   const [feedback, setFeedback] = useState("");
 
   const loadRequest = useCallback(async () => {
@@ -120,9 +123,49 @@ export default function RequestDetails({ requestId }: RequestDetailsProps) {
     }
   }
 
+  async function startPayment() {
+    if (!request) return;
+    setPayPending(true);
+    setPaymentError("");
+
+    try {
+      const response = await apiFetch("/api/payments/checkout", {
+        method: "POST",
+        body: JSON.stringify({ requestId: request._id }),
+      });
+      const result = (await response.json().catch(() => null)) as PaymentCheckoutResponse | null;
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message ?? "Could not start the payment. Please try again.");
+      }
+
+      if (result.alreadyPaid) {
+        setFeedback(result.message ?? "This request has already been paid.");
+        setPayPending(false);
+        setLoading(true);
+        setLoadError("");
+        setRefreshKey((key) => key + 1);
+        return;
+      }
+
+      if (!result.checkoutUrl) {
+        throw new Error("Stripe did not return a payment page. Please try again.");
+      }
+
+      // Redirect to Stripe's hosted Checkout page. The success page only
+      // verifies the session with our backend; it never marks the request paid.
+      window.location.assign(result.checkoutUrl);
+    } catch (error) {
+      setPaymentError(
+        error instanceof Error ? error.message : "Could not start the payment. Please try again."
+      );
+      setPayPending(false);
+    }
+  }
+
   function retryLoad() {
     setLoading(true);
     setLoadError("");
+    setPaymentError("");
     setRefreshKey((key) => key + 1);
   }
 
@@ -142,6 +185,9 @@ export default function RequestDetails({ requestId }: RequestDetailsProps) {
           <div className="flex flex-wrap gap-2 sm:self-start">
             <Link href="/dashboard/requests" prefetch={false} className="btn btn-outline btn-sm">
               Back to my requests
+            </Link>
+            <Link href="/dashboard/payments" prefetch={false} className="btn btn-outline btn-sm">
+              Payment history
             </Link>
             {request && canCancelRequest(request.status) && (
               <button
@@ -275,6 +321,36 @@ export default function RequestDetails({ requestId }: RequestDetailsProps) {
                     </dd>
                   </div>
                 </dl>
+
+                {request.status === "AWAITING_PAYMENT" && request.finalFee !== null && (
+                  <div className="mt-4 rounded-lg border border-base-300 bg-base-200/60 p-4">
+                    <p className="text-sm text-base-content/80">
+                      {request.paymentStatus === "FAILED"
+                        ? "Your previous payment attempt did not complete. You can safely try again."
+                        : "Pay the final collection fee securely through Stripe Checkout. Your payment is confirmed only after the server verifies it with Stripe."}
+                    </p>
+                    {paymentError && (
+                      <p role="alert" className="alert alert-error mt-3 text-sm">
+                        {paymentError}
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      className="btn btn-primary mt-3"
+                      disabled={payPending}
+                      onClick={startPayment}
+                    >
+                      {payPending && (
+                        <span className="loading loading-spinner loading-sm" aria-hidden="true" />
+                      )}
+                      {payPending
+                        ? "Starting secure checkout..."
+                        : request.paymentStatus === "FAILED"
+                          ? "Retry payment"
+                          : "Pay Now"}
+                    </button>
+                  </div>
+                )}
               </DetailCard>
 
               <DetailCard title="Waste categories">
