@@ -76,6 +76,7 @@ export interface OperatorRequestDetails {
   paymentStatus: string;
   estimatedFee: number;
   finalFee: number | null;
+  calculatedFinalFee: number | null;
   areaName: string;
   pickupAddress: string;
   preferredDate: string;

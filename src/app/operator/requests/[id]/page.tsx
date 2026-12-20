@@ -35,6 +35,7 @@ function OperatorRequestDetailsPageContent({ requestId }: { requestId: string })
   const [proofError, setProofError] = useState("");
   const [collectionErrors, setCollectionErrors] = useState<Record<string, string>>({});
   const [collectionSaving, setCollectionSaving] = useState(false);
+  const [feeConfirming, setFeeConfirming] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
 
   async function loadRequest() {
@@ -243,6 +244,33 @@ function OperatorRequestDetailsPageContent({ requestId }: { requestId: string })
     }
   }
 
+  async function handleConfirmFinalFee() {
+    setFeeConfirming(true);
+    setError("");
+    setSuccessMessage("");
+    try {
+      // The backend calculates the amount itself; no fee or price is sent.
+      const response = await apiFetch(
+        `/api/operator/requests/${requestId}/confirm-fee`,
+        { method: "PATCH", body: JSON.stringify({}) }
+      );
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message ?? "Could not confirm the final fee.");
+      }
+      setSuccessMessage(result.message);
+      await loadRequest();
+    } catch (confirmError) {
+      setError(
+        confirmError instanceof Error
+          ? confirmError.message
+          : "Could not confirm the final fee."
+      );
+    } finally {
+      setFeeConfirming(false);
+    }
+  }
+
   if (loading) {
     return (
       <main className="min-h-screen bg-base-200 p-6" aria-busy="true">
@@ -322,6 +350,12 @@ function OperatorRequestDetailsPageContent({ requestId }: { requestId: string })
                   <dt className="text-sm text-base-content/70">Estimated fee</dt>
                   <dd className="font-medium">{formatMoney(request.estimatedFee)}</dd>
                 </div>
+                {request.finalFee !== null && (
+                  <div>
+                    <dt className="text-sm text-base-content/70">Final fee</dt>
+                    <dd className="font-medium">{formatMoney(request.finalFee)}</dd>
+                  </div>
+                )}
               </dl>
 
               <div className="mt-4">
@@ -521,6 +555,39 @@ function OperatorRequestDetailsPageContent({ requestId }: { requestId: string })
                     {collectionSaving ? "Saving..." : "Save collection"}
                   </button>
                 </form>
+              </section>
+            )}
+
+            {request.status === "COLLECTED" && (
+              <section className="card border border-base-300 bg-base-100">
+                <div className="card-body">
+                  <h2 className="card-title">4. Final Fee</h2>
+                  <p className="text-sm text-base-content/70">
+                    Calculated by the system from each category&apos;s actual
+                    collected weight and saved price per kg. The amount cannot
+                    be edited.
+                  </p>
+                  {request.calculatedFinalFee !== null ? (
+                    <>
+                      <p className="font-mono text-2xl font-semibold">
+                        {formatMoney(request.calculatedFinalFee)}
+                      </p>
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        disabled={feeConfirming}
+                        onClick={() => void handleConfirmFinalFee()}
+                      >
+                        {feeConfirming ? "Confirming..." : "Confirm final fee"}
+                      </button>
+                    </>
+                  ) : (
+                    <p className="text-sm text-error">
+                      Actual collected weights are incomplete, so the final fee
+                      cannot be calculated yet.
+                    </p>
+                  )}
+                </div>
               </section>
             )}
           </aside>
