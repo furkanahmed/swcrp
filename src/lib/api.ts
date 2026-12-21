@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/apiBase";
 import { authClient } from "@/lib/auth-client";
 
 // Every Express request carries the Better Auth JWT as a Bearer token.
@@ -16,6 +17,5 @@ export async function apiFetch(path: string, init: RequestInit = {}): Promise<Re
     headers.set("Content-Type", "application/json");
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
-  return fetch(`${baseUrl}${path}`, { ...init, headers });
+  return fetch(`${API_BASE_URL}${path}`, { ...init, headers });
 }

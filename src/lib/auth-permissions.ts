@@ -19,6 +19,16 @@ const DASHBOARD_BY_ROLE: Record<string, string> = {
   admin: "/admin/dashboard",
 };
 
+const PROFILE_BY_ROLE: Record<string, string> = {
+  customer: "/dashboard/profile",
+  operator: "/operator/profile",
+  admin: "/admin/profile",
+};
+
 export function dashboardForRole(role?: string | null): string {
   return (role && DASHBOARD_BY_ROLE[role]) || "/dashboard";
+}
+
+export function profileForRole(role?: string | null): string {
+  return (role && PROFILE_BY_ROLE[role]) || "/dashboard/profile";
 }
