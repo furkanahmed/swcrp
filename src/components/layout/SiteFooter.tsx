@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import SiteLogo from "@/components/layout/SiteLogo";
-import { API_BASE_URL } from "@/lib/apiBase";
 import { siteConfig } from "@/lib/siteConfig";
-import type { Category } from "@/types/category";
+import { useActiveCategories } from "@/lib/useActiveCategories";
 
 const MAX_CATEGORY_LINKS = 6;
 const COPYRIGHT_YEAR = 2026;
@@ -50,35 +48,7 @@ function SocialIcon({ icon }: { icon: string }) {
 }
 
 export default function SiteFooter() {
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadCategories() {
-      try {
-        const response = await fetch(`${API_BASE_URL}/api/categories`, {
-          signal: controller.signal,
-        });
-        const result = await response.json().catch(() => null);
-
-        if (!response.ok || !result?.success) {
-          throw new Error("Could not load categories.");
-        }
-
-        setCategories(Array.isArray(result.categories) ? result.categories : []);
-      } catch {
-        if (!controller.signal.aborted) setFailed(true);
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    }
-
-    void loadCategories();
-    return () => controller.abort();
-  }, []);
+  const { categories, loading, failed } = useActiveCategories();
 
   const visibleCategories = categories.slice(0, MAX_CATEGORY_LINKS);
 
