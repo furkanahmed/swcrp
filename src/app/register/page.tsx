@@ -125,6 +125,7 @@ export default function RegisterPage() {
             />
 
             <button className="btn btn-primary btn-block mt-2" type="submit" disabled={busy}>
+              {busy && <span className="loading loading-spinner loading-sm" aria-hidden="true" />}
               {busy ? "Creating account..." : "Register as customer"}
             </button>
           </form>

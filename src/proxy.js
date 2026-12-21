@@ -39,7 +39,7 @@ export async function proxy(request) {
   }
 
   if (!isKnownRole(session.user.role)) {
-    return new NextResponse("Forbidden", { status: 403 });
+    return NextResponse.redirect(new URL("/access-denied", request.url));
   }
 
   if (session.user.role !== requiredRole) {

@@ -249,6 +249,9 @@ export default function CustomerProfilePage() {
                         disabled={uploading}
                         onClick={() => fileRef.current?.click()}
                       >
+                        {uploading && (
+                          <span className="loading loading-spinner loading-xs" aria-hidden="true" />
+                        )}
                         {uploading ? "Uploading..." : "Change photo"}
                       </button>
                       {(imagePreview || image) && (
@@ -313,6 +316,7 @@ export default function CustomerProfilePage() {
                     Reset
                   </button>
                   <button type="submit" className="btn btn-primary" disabled={saving || uploading}>
+                    {saving && <span className="loading loading-spinner loading-sm" aria-hidden="true" />}
                     {saving ? "Saving..." : "Save changes"}
                   </button>
                 </div>

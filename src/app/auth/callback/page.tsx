@@ -30,8 +30,14 @@ export default function AuthCallbackPage() {
   }, [router]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-base-200 p-4">
-      <p className="text-base-content/70" role="status">
+    <main
+      className="flex min-h-screen items-center justify-center bg-base-200 p-4"
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+    >
+      <p className="flex items-center gap-2 text-base-content/70">
+        <span className="loading loading-spinner loading-sm" aria-hidden="true" />
         Signing you in...
       </p>
     </main>

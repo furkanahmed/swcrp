@@ -108,6 +108,7 @@ export default function LoginPage() {
             />
 
             <button className="btn btn-primary btn-block mt-2" type="submit" disabled={busy}>
+              {busy && <span className="loading loading-spinner loading-sm" aria-hidden="true" />}
               {busy ? "Signing in..." : "Sign in"}
             </button>
           </form>

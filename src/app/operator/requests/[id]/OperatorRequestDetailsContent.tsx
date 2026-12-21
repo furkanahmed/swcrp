@@ -467,6 +467,9 @@ export default function OperatorRequestDetailsContent({
                     className="btn btn-primary"
                     disabled={scheduleSaving}
                   >
+                    {scheduleSaving && (
+                      <span className="loading loading-spinner loading-sm" aria-hidden="true" />
+                    )}
                     {scheduleSaving ? "Saving..." : "Confirm schedule"}
                   </button>
                 </form>
@@ -556,7 +559,16 @@ export default function OperatorRequestDetailsContent({
                       }}
                     />
                     {proofUploading && (
-                      <p className="mt-1 text-sm text-base-content/70">Uploading...</p>
+                      <p
+                        className="mt-1 flex items-center gap-2 text-sm text-base-content/70"
+                        role="status"
+                      >
+                        <span
+                          className="loading loading-spinner loading-xs"
+                          aria-hidden="true"
+                        />
+                        Uploading...
+                      </p>
                     )}
                     {proofError && (
                       <p className="mt-1 text-sm text-error">{proofError}</p>
@@ -576,6 +588,9 @@ export default function OperatorRequestDetailsContent({
                     className="btn btn-primary"
                     disabled={collectionSaving || proofUploading}
                   >
+                    {collectionSaving && (
+                      <span className="loading loading-spinner loading-sm" aria-hidden="true" />
+                    )}
                     {collectionSaving ? "Saving..." : "Save collection"}
                   </button>
                 </form>
@@ -602,6 +617,9 @@ export default function OperatorRequestDetailsContent({
                         disabled={feeConfirming}
                         onClick={() => void handleConfirmFinalFee()}
                       >
+                        {feeConfirming && (
+                          <span className="loading loading-spinner loading-sm" aria-hidden="true" />
+                        )}
                         {feeConfirming ? "Confirming..." : "Confirm final fee"}
                       </button>
                     </>
