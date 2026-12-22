@@ -2,25 +2,13 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { apiFetch } from "@/lib/api";
+import { formatDateTime } from "@/lib/format";
 import type {
   NotificationItem,
   NotificationListResponse,
 } from "@/types/notification";
 
 const PAGE_SIZE = 10;
-
-const timeFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  hour: "numeric",
-  minute: "2-digit",
-});
-
-function formatNotificationTime(value: string) {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? value : timeFormatter.format(date);
-}
 
 interface NotificationReadResponse {
   success: boolean;
@@ -304,7 +292,7 @@ export default function NotificationBell() {
                                 dateTime={notification.createdAt}
                                 className="text-xs text-base-content/70"
                               >
-                                {formatNotificationTime(notification.createdAt)}
+                                {formatDateTime(notification.createdAt)}
                               </time>
                               {notification.isRead ? (
                                 <span className="text-xs font-medium text-base-content/70">

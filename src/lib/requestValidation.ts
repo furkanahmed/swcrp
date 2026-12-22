@@ -1,5 +1,6 @@
 // Shared customer request form rules. Must stay in sync with the Express
 // validation in backend/src/routes/requestRoutes.ts.
+import { roundMoney } from "@/lib/format";
 
 export const MAX_CATEGORIES = 50;
 export const ESTIMATED_WEIGHT_MAX = 10000;
@@ -115,32 +116,6 @@ export function areaOptionLabel(area: { name: string; city: string }): string {
 
 export function timeSlotLabel(value: string): string {
   return TIME_SLOT_OPTIONS.find((option) => option.value === value)?.label ?? value;
-}
-
-// Pickup dates are calendar dates stored at UTC midnight, so format the date
-// part directly instead of converting through the browser timezone.
-export function formatDateOnly(value: string): string {
-  const datePart = /^(\d{4})-(\d{2})-(\d{2})/.exec(value)?.[0];
-  if (!datePart) return value;
-
-  const [year, month, day] = datePart.split("-").map(Number);
-  const date = new Date(year, month - 1, day);
-  if (Number.isNaN(date.getTime())) return value;
-
-  return date.toLocaleDateString("en-GB", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
-
-export function roundMoney(value: number): number {
-  return Math.round((value + Number.EPSILON) * 100) / 100;
-}
-
-export function formatMoney(value: number): string {
-  return `$${roundMoney(value).toFixed(2)} USD`;
 }
 
 export function calculateEstimatedFee(

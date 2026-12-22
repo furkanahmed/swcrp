@@ -4,27 +4,13 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import { apiFetch } from "@/lib/api";
-import { formatMoney } from "@/lib/requestValidation";
+import { formatMoney, formatWeightKg, getLastSixMonths } from "@/lib/format";
 import type { AdminOverview } from "@/types/admin";
 
 const AdminDashboardCharts = dynamic(
   () => import("@/components/admin/AdminDashboardCharts"),
   { ssr: false, loading: DashboardChartsSkeleton }
 );
-
-function lastSixMonths() {
-  const now = new Date();
-  return Array.from({ length: 6 }, (_, index) => {
-    const date = new Date(
-      Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5 + index, 1)
-    );
-    const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-    return {
-      month: `${date.getUTCFullYear()}-${month}`,
-      label: date.toLocaleString("en", { month: "short", timeZone: "UTC" }),
-    };
-  });
-}
 
 function DashboardChartsSkeleton() {
   return (
@@ -86,7 +72,7 @@ export default function AdminDashboardPage() {
           throw new Error(result?.message ?? "Could not load the admin dashboard.");
         }
         setOverview(result.overview as AdminOverview);
-        setMonths(lastSixMonths());
+        setMonths(getLastSixMonths());
       } catch (loadError) {
         if (!cancelled) {
           setOverview(null);
@@ -114,8 +100,8 @@ export default function AdminDashboardPage() {
         { label: "Pending Requests", value: overview.pendingRequests, icon: "pending_actions" },
         { label: "Scheduled Pickups", value: overview.scheduledPickups, icon: "calendar_month" },
         { label: "Completed Requests", value: overview.completedRequests, icon: "task_alt" },
-        { label: "Total Waste Collected", value: `${overview.totalWasteCollected.toFixed(3)} kg`, icon: "local_shipping" },
-        { label: "Total Recycled Waste", value: `${overview.totalRecycledWaste.toFixed(3)} kg`, icon: "recycling" },
+        { label: "Total Waste Collected", value: formatWeightKg(overview.totalWasteCollected), icon: "local_shipping" },
+        { label: "Total Recycled Waste", value: formatWeightKg(overview.totalRecycledWaste), icon: "recycling" },
         { label: "Total Revenue", value: formatMoney(overview.totalRevenue), icon: "payments" },
       ]
     : [];

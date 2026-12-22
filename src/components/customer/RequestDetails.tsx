@@ -11,24 +11,13 @@ import {
   requestStatusBadgeClass,
   requestStatusLabel,
 } from "@/lib/requestStatus";
-import { formatDateOnly, formatMoney, timeSlotLabel } from "@/lib/requestValidation";
+import { formatDateOnly, formatDateTime, formatMoney } from "@/lib/format";
+import { timeSlotLabel } from "@/lib/requestValidation";
 import type { PaymentCheckoutResponse } from "@/types/payment";
 import type { RequestDetailsData } from "@/types/request";
 
 interface RequestDetailsProps {
   requestId: string;
-}
-
-function formatDateTime(value: string): string {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
 }
 
 function StatusBadge({ status }: { status: string }) {

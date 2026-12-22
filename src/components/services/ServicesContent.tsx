@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import PickupLink from "@/components/home/PickupLink";
 import { useActiveCategories } from "@/lib/useActiveCategories";
-import { formatMoney } from "@/lib/requestValidation";
+import { formatMoney } from "@/lib/format";
 import { siteConfig } from "@/lib/siteConfig";
 
 // Fixed platform services: what EcoCollect does for every pickup.

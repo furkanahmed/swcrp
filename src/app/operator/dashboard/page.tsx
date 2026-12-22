@@ -4,30 +4,13 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import { apiFetch } from "@/lib/api";
+import { formatWeightKg, getLastSixMonths } from "@/lib/format";
 import type { OperatorOverview } from "@/types/operator";
 
 const OperatorDashboardCharts = dynamic(
   () => import("@/components/operator/OperatorDashboardCharts"),
   { ssr: false, loading: DashboardChartsSkeleton }
 );
-
-function formatWeight(value: number): string {
-  return `${value.toFixed(3)} kg`;
-}
-
-function lastSixMonths() {
-  const now = new Date();
-  return Array.from({ length: 6 }, (_, index) => {
-    const date = new Date(
-      Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5 + index, 1)
-    );
-    const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-    return {
-      month: `${date.getUTCFullYear()}-${month}`,
-      label: date.toLocaleString("en", { month: "short", timeZone: "UTC" }),
-    };
-  });
-}
 
 function DashboardSkeleton() {
   return (
@@ -115,7 +98,7 @@ export default function OperatorDashboardPage() {
           throw new Error(result?.message ?? "Could not load your dashboard.");
         }
         setOverview(result.overview as OperatorOverview);
-        setMonths(lastSixMonths());
+        setMonths(getLastSixMonths());
       } catch (loadError) {
         if (!cancelled) {
           setOverview(null);
@@ -205,7 +188,7 @@ export default function OperatorDashboardPage() {
                     Total Collected Waste Weight
                   </p>
                   <p className="mt-2 font-mono text-3xl font-semibold">
-                    {formatWeight(overview.totalCollectedWasteWeight)}
+                    {formatWeightKg(overview.totalCollectedWasteWeight)}
                   </p>
                 </div>
                 <span className="material-symbols-outlined text-4xl text-primary" aria-hidden="true">
@@ -219,7 +202,7 @@ export default function OperatorDashboardPage() {
                 <OperatorDashboardCharts
                   overview={overview}
                   months={months}
-                  formatWeight={formatWeight}
+                  formatWeight={formatWeightKg}
                 />
               ) : (
                 <DashboardChartsSkeleton />

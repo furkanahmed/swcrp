@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { apiFetch } from "@/lib/api";
+import { formatDateOnly, formatMoney, formatWeightValue } from "@/lib/format";
 import { IMAGE_ACCEPT_ATTRIBUTE, validateImageFile } from "@/lib/imageRules";
 import { requestStatusBadgeClass, requestStatusLabel } from "@/lib/requestStatus";
 import {
@@ -15,8 +16,6 @@ import {
   TIME_SLOT_OPTIONS,
   areaOptionLabel,
   calculateEstimatedFee,
-  formatDateOnly,
-  formatMoney,
   getTodayDateString,
   timeSlotLabel,
   validateCategoryDescription,
@@ -85,10 +84,6 @@ function FieldError({ id, message }: { id: string; message?: string }) {
       {message}
     </p>
   );
-}
-
-function formatWeight(weight: number): string {
-  return weight.toLocaleString(undefined, { maximumFractionDigits: 3 });
 }
 
 export default function RequestPickupForm({ onCreateAnother }: RequestPickupFormProps) {
@@ -1105,7 +1100,7 @@ export default function RequestPickupForm({ onCreateAnother }: RequestPickupForm
                             <div>
                               <p className="font-semibold">{category.name}</p>
                               <p className="text-sm text-base-content/70">
-                                {formatWeight(weight)} kg ×{" "}
+                                {formatWeightValue(weight)} kg ×{" "}
                                 <span className="font-mono">{formatMoney(category.pricePerKg)}</span>{" "}
                                 per kg
                               </p>
@@ -1317,7 +1312,7 @@ export default function RequestPickupForm({ onCreateAnother }: RequestPickupForm
                             )}
                           </td>
                           <td className="font-mono tabular-nums">
-                            {formatWeight(item.estimatedWeight)} kg
+                            {formatWeightValue(item.estimatedWeight)} kg
                           </td>
                           <td className="font-mono tabular-nums">
                             {formatMoney(item.unitPrice)}

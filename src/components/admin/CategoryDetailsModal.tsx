@@ -2,16 +2,12 @@
 
 import Image from "next/image";
 import Modal from "@/components/ui/Modal";
+import { formatDateTime } from "@/lib/format";
 import type { Category } from "@/types/category";
 
 interface CategoryDetailsModalProps {
   category: Category;
   onClose: () => void;
-}
-
-function formatDate(value: string): string {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString();
 }
 
 export default function CategoryDetailsModal({
@@ -67,8 +63,8 @@ export default function CategoryDetailsModal({
         </div>
 
         <div className="grid gap-1 text-sm text-base-content/70">
-          <p>Created: {formatDate(category.createdAt)}</p>
-          <p>Last updated: {formatDate(category.updatedAt)}</p>
+          <p>Created: {formatDateTime(category.createdAt)}</p>
+          <p>Last updated: {formatDateTime(category.updatedAt)}</p>
         </div>
 
         <div className="modal-action">

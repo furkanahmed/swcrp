@@ -10,11 +10,8 @@ import {
   requestStatusBadgeClass,
   requestStatusLabel,
 } from "@/lib/requestStatus";
-import {
-  formatDateOnly,
-  formatMoney,
-  timeSlotLabel,
-} from "@/lib/requestValidation";
+import { formatDateOnly, formatMoney } from "@/lib/format";
+import { timeSlotLabel } from "@/lib/requestValidation";
 import type { Pagination } from "@/types/pagination";
 import type { RequestListItem } from "@/types/request";
 

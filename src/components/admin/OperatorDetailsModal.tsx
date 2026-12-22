@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Modal from "@/components/ui/Modal";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
+import { formatDateOnly, formatDateTime, formatWeightValue } from "@/lib/format";
 import { requestStatusBadgeClass, requestStatusLabel } from "@/lib/requestStatus";
 import type { AssignedRequest, Operator } from "@/types/operator";
 import type { Pagination } from "@/types/pagination";
@@ -13,17 +14,6 @@ const REQUESTS_PAGE_SIZE = 5;
 interface OperatorDetailsModalProps {
   operator: Operator;
   onClose: () => void;
-}
-
-function formatDay(value: string | null): string {
-  if (!value) return "-";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "-" : date.toLocaleDateString();
-}
-
-function formatDateTime(value: string): string {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "-" : date.toLocaleString();
 }
 
 export default function OperatorDetailsModal({
@@ -133,9 +123,7 @@ export default function OperatorDetailsModal({
     { label: "Completed", value: String(operator.stats.completedRequests) },
     {
       label: "Collected weight",
-      value: `${operator.stats.totalCollectedWeight.toLocaleString(undefined, {
-        maximumFractionDigits: 2,
-      })} kg`,
+      value: `${formatWeightValue(operator.stats.totalCollectedWeight)} kg`,
     },
   ];
 
@@ -270,7 +258,7 @@ export default function OperatorDetailsModal({
                             </p>
                           </td>
                           <td>{request.areaName}</td>
-                          <td>{formatDay(request.preferredDate)}</td>
+                          <td>{formatDateOnly(request.preferredDate)}</td>
                           <td>
                             <span
                               className={`badge badge-sm ${requestStatusBadgeClass(request.status)}`}

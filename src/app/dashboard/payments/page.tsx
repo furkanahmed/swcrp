@@ -7,7 +7,7 @@ import Modal from "@/components/ui/Modal";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import { requestStatusBadgeClass, requestStatusLabel } from "@/lib/requestStatus";
-import { formatMoney } from "@/lib/requestValidation";
+import { formatDateTime, formatMoney } from "@/lib/format";
 import type {
   PaymentDetailsResponse,
   PaymentListResponse,
@@ -23,18 +23,6 @@ const EMPTY_PAGINATION: Pagination = {
   total: 0,
   totalPages: 1,
 };
-
-function formatDateTime(value: string): string {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
 
 function PaymentTableSkeleton() {
   return (

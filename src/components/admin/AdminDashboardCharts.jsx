@@ -14,7 +14,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { formatMoney } from "@/lib/requestValidation";
+import { formatMoney } from "@/lib/format";
 
 const CHART_COLORS = ["#003629", "#50625B", "#D97736", "#8ABDA9", "#753400"];
 

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import { apiFetch } from "@/lib/api";
 import { requestStatusBadgeClass, requestStatusLabel } from "@/lib/requestStatus";
-import { formatDateOnly, formatMoney } from "@/lib/requestValidation";
+import { formatDateOnly, formatMoney, formatWeightKg } from "@/lib/format";
 
 interface StatusOverviewItem {
   status: string;
@@ -96,7 +96,7 @@ export default function CustomerDashboardPage() {
         { label: "Pending Requests", value: String(overview.pendingRequests), icon: "pending_actions" },
         { label: "Scheduled Pickups", value: String(overview.scheduledPickups), icon: "calendar_month" },
         { label: "Completed Collections", value: String(overview.completedCollections), icon: "task_alt" },
-        { label: "Total Waste Collected", value: `${overview.totalWasteCollected.toFixed(3)} kg`, icon: "recycling" },
+        { label: "Total Waste Collected", value: formatWeightKg(overview.totalWasteCollected), icon: "recycling" },
         { label: "Total Amount Paid", value: formatMoney(overview.totalAmountPaid), icon: "payments" },
       ]
     : [];

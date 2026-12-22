@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import PickupLink from "@/components/home/PickupLink";
 import Modal from "@/components/ui/Modal";
-import { formatMoney } from "@/lib/requestValidation";
+import { formatMoney } from "@/lib/format";
 import { useActiveCategories } from "@/lib/useActiveCategories";
 import type { Category } from "@/types/category";
 

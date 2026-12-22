@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
-import { formatDateOnly } from "@/lib/requestValidation";
+import { formatDateOnly } from "@/lib/format";
 import {
   requestStatusBadgeClass,
   requestStatusLabel,

@@ -10,7 +10,7 @@ import {
   requestStatusBadgeClass,
   requestStatusLabel,
 } from "@/lib/requestStatus";
-import { formatDateOnly, formatMoney } from "@/lib/requestValidation";
+import { formatDateOnly, formatMoney } from "@/lib/format";
 import type { Pagination } from "@/types/pagination";
 import type { AdminRequestListItem } from "@/types/request";
 

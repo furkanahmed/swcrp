@@ -1,16 +1,12 @@
 "use client";
 
 import Modal from "@/components/ui/Modal";
+import { formatDateTime } from "@/lib/format";
 import type { Area } from "@/types/area";
 
 interface AreaDetailsModalProps {
   area: Area;
   onClose: () => void;
-}
-
-function formatDate(value: string): string {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "-" : date.toLocaleString();
 }
 
 export default function AreaDetailsModal({
@@ -40,8 +36,8 @@ export default function AreaDetailsModal({
         </div>
 
         <div className="grid gap-1 text-sm text-base-content/70">
-          <p>Created: {formatDate(area.createdAt)}</p>
-          <p>Last updated: {formatDate(area.updatedAt)}</p>
+          <p>Created: {formatDateTime(area.createdAt)}</p>
+          <p>Last updated: {formatDateTime(area.updatedAt)}</p>
         </div>
 
         <div className="modal-action">

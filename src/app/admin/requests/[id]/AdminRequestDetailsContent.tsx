@@ -10,24 +10,9 @@ import {
   requestStatusBadgeClass,
   requestStatusLabel,
 } from "@/lib/requestStatus";
-import {
-  formatDateOnly,
-  formatMoney,
-  timeSlotLabel,
-} from "@/lib/requestValidation";
+import { formatDateOnly, formatDateTime, formatMoney } from "@/lib/format";
+import { timeSlotLabel } from "@/lib/requestValidation";
 import type { AdminRequestDetails } from "@/types/request";
-
-function formatDateTime(value: string): string {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat("en-BD", {
-    year: "numeric",
-    month: "short",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date);
-}
 
 interface OperatorOption {
   _id: string;
