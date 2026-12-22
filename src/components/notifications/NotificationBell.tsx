@@ -216,7 +216,7 @@ export default function NotificationBell() {
           id={panelId}
           role="dialog"
           aria-label="Notifications"
-          className="fixed left-4 right-4 top-24 z-50 flex max-h-[calc(100vh-7rem)] flex-col overflow-hidden rounded-xl border border-base-300 bg-base-100 shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:max-h-[32rem] sm:w-96"
+          className="fixed left-4 right-4 top-[4.5rem] z-50 flex max-h-[calc(100vh-6rem)] flex-col overflow-hidden rounded-xl border border-base-300 bg-base-100 shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:max-h-[32rem] sm:w-96"
         >
           <div className="flex shrink-0 items-center justify-between gap-2 border-b border-base-300 px-4 py-3">
             <div>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import { apiFetch } from "@/lib/api";
 import { requestStatusBadgeClass, requestStatusLabel } from "@/lib/requestStatus";
 import { formatMoney } from "@/lib/requestValidation";
@@ -29,15 +29,11 @@ function formatDateTime(value: string): string {
 
 function ResultFallback() {
   return (
-    <div className="min-h-screen bg-base-200">
-      <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-        <div className="card border border-base-300 bg-base-100 shadow-sm" aria-busy="true">
-          <div className="card-body items-center space-y-4 text-center">
-            <span className="loading loading-spinner loading-lg text-primary" aria-hidden="true" />
-            <h1 className="text-xl font-semibold">Loading payment result...</h1>
-          </div>
-        </div>
-      </main>
+    <div className="card border border-base-300 bg-base-100 shadow-sm" aria-busy="true">
+      <div className="card-body items-center space-y-4 text-center">
+        <span className="loading loading-spinner loading-lg text-primary" aria-hidden="true" />
+        <h1 className="text-title-lg font-semibold">Loading payment result...</h1>
+      </div>
     </div>
   );
 }
@@ -149,27 +145,14 @@ function PaymentResultContent() {
   }
 
   return (
-    <div className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Customer
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold">Payment result</h1>
-          </div>
-          <div className="flex items-center gap-2 sm:self-start">
-            <Link href="/dashboard/payments" prefetch={false} className="btn btn-outline btn-sm">
-              Payment history
-            </Link>
-            <NotificationBell />
-          </div>
-        </div>
-      </header>
+    <>
+      <DashboardPageHeader
+        title="Payment result"
+        description="Stripe Checkout verification status for your payment attempt."
+      />
 
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-        <section className="card border border-base-300 bg-base-100 shadow-sm">
-          <div className="card-body gap-5">
+      <section className="card border border-base-300 bg-base-100 shadow-sm">
+        <div className="card-body gap-5">
             {displayStatus === "loading" ? (
               <div className="flex flex-col items-center gap-4 py-8 text-center" role="status" aria-live="polite">
                 <span className="loading loading-spinner loading-lg text-primary" aria-hidden="true" />
@@ -291,8 +274,7 @@ function PaymentResultContent() {
             )}
           </div>
         </section>
-      </main>
-    </div>
+    </>
   );
 }
 

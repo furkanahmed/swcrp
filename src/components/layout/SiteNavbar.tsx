@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import SiteLogo from "@/components/layout/SiteLogo";
+import UserAvatar from "@/components/layout/UserAvatar";
 import { authClient } from "@/lib/auth-client";
 import { dashboardForRole, profileForRole } from "@/lib/auth-permissions";
 import { siteConfig } from "@/lib/siteConfig";
@@ -18,40 +19,9 @@ function roleLabel(role?: string | null) {
   return (role && ROLE_LABELS[role]) || "Customer";
 }
 
-function initialsFor(name?: string | null) {
-  const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "U";
-  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
-  return `${parts[0].charAt(0)}${parts[parts.length - 1].charAt(0)}`.toUpperCase();
-}
-
 function isActivePath(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
-}
-
-function UserAvatar({
-  name,
-  image,
-}: {
-  name?: string | null;
-  image?: string | null;
-}) {
-  return (
-    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-xs font-semibold text-primary-content">
-      {image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={image}
-          alt=""
-          className="h-full w-full object-cover"
-          referrerPolicy="no-referrer"
-        />
-      ) : (
-        initialsFor(name)
-      )}
-    </span>
-  );
 }
 
 function ChevronIcon({ open }: { open: boolean }) {

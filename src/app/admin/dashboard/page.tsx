@@ -1,26 +1,16 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Legend,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import { apiFetch } from "@/lib/api";
 import { formatMoney } from "@/lib/requestValidation";
 import type { AdminOverview } from "@/types/admin";
 
-const CHART_COLORS = ["#003629", "#50625B", "#D97736", "#8ABDA9", "#753400"];
+const AdminDashboardCharts = dynamic(
+  () => import("@/components/admin/AdminDashboardCharts"),
+  { ssr: false, loading: DashboardChartsSkeleton }
+);
 
 function lastSixMonths() {
   const now = new Date();
@@ -36,33 +26,18 @@ function lastSixMonths() {
   });
 }
 
-function ChartCard({
-  title,
-  description,
-  empty,
-  children,
-}: {
-  title: string;
-  description: string;
-  empty: boolean;
-  children: React.ReactNode;
-}) {
+function DashboardChartsSkeleton() {
   return (
-    <section className="card border border-base-300 bg-base-100 shadow-sm">
-      <div className="card-body">
-        <div>
-          <h2 className="text-lg font-semibold">{title}</h2>
-          <p className="text-sm text-base-content/70">{description}</p>
-        </div>
-        {empty ? (
-          <div className="flex min-h-64 items-center justify-center text-center text-sm text-base-content/70">
-            Not enough data to display this chart yet.
+    <div className="grid gap-6 lg:grid-cols-2" aria-hidden="true">
+      {Array.from({ length: 6 }, (_, index) => (
+        <div key={index} className="card border border-base-300 bg-base-100 shadow-sm">
+          <div className="card-body">
+            <div className="skeleton h-5 w-48" />
+            <div className="skeleton mt-5 h-64 w-full" />
           </div>
-        ) : (
-          children
-        )}
-      </div>
-    </section>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -72,6 +47,31 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
+  const [shouldLoadCharts, setShouldLoadCharts] = useState(false);
+  const chartSectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = chartSectionRef.current;
+    if (!section) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      const timeoutId = window.setTimeout(() => setShouldLoadCharts(true), 0);
+      return () => window.clearTimeout(timeoutId);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadCharts(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [overview]);
 
   useEffect(() => {
     let cancelled = false;
@@ -106,27 +106,6 @@ export default function AdminDashboardPage() {
     };
   }, [refreshKey]);
 
-  const requestMap = new Map(
-    (overview?.monthlyCollectionRequests ?? []).map((item) => [item.month, item.value])
-  );
-  const revenueMap = new Map(
-    (overview?.monthlyRevenue ?? []).map((item) => [item.month, item.value])
-  );
-  const monthlyRequestData = months.map(({ month, label }) => ({
-    month: label,
-    requests: requestMap.get(month) ?? 0,
-  }));
-  const monthlyRevenueData = months.map(({ month, label }) => ({
-    month: label,
-    revenue: revenueMap.get(month) ?? 0,
-  }));
-  const recycledData = overview
-    ? [
-        { name: "Recyclable", value: overview.recycledVsNonRecycled.recyclableWeight },
-        { name: "Non-Recyclable", value: overview.recycledVsNonRecycled.nonRecyclableWeight },
-      ]
-    : [];
-
   const cards = overview
     ? [
         { label: "Total Customers", value: overview.totalCustomers, icon: "group" },
@@ -141,36 +120,14 @@ export default function AdminDashboardPage() {
       ]
     : [];
 
-  const hasMonthlyRequests = monthlyRequestData.some((item) => item.requests > 0);
-  const hasMonthlyRevenue = monthlyRevenueData.some((item) => item.revenue > 0);
-  const hasRecycledData = recycledData.some((item) => item.value > 0);
-
   return (
-    <main className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Admin
-            </p>
-            <div className="flex flex-wrap items-center gap-2">
-              <Link className="btn btn-outline btn-sm" href="/admin/requests">
-                Collection requests
-              </Link>
-              <Link className="btn btn-outline btn-sm" href="/admin/operators">
-                Operators
-              </Link>
-              <NotificationBell />
-            </div>
-          </div>
-          <h1 className="mt-2 text-2xl font-semibold">Dashboard Overview</h1>
-          <p className="mt-1 text-sm text-base-content/70">
-            Platform-wide collection, payment and recycling statistics.
-          </p>
-        </div>
-      </header>
+    <>
+      <DashboardPageHeader
+        title="Dashboard Overview"
+        description="Platform-wide collection, payment and recycling statistics."
+      />
 
-      <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+      <div className="space-y-6">
         {error && (
           <div role="alert" className="alert alert-error">
             <span className="flex-1">{error}</span>
@@ -211,93 +168,15 @@ export default function AdminDashboardPage() {
               ))}
             </section>
 
-            <section className="grid gap-6 lg:grid-cols-2" aria-label="Admin dashboard charts">
-              <ChartCard title="Monthly Collection Requests" description="New requests submitted over the last six months" empty={!hasMonthlyRequests}>
-                <div className="h-72" role="img" aria-label="Monthly collection requests bar chart">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={monthlyRequestData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#C0C9C3" />
-                      <XAxis dataKey="month" />
-                      <YAxis allowDecimals={false} />
-                      <Tooltip />
-                      <Bar dataKey="requests" name="Requests" fill="#003629" radius={[4, 4, 0, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </ChartCard>
-
-              <ChartCard title="Monthly Revenue" description="Paid Stripe revenue over the last six months" empty={!hasMonthlyRevenue}>
-                <div className="h-72" role="img" aria-label="Monthly revenue bar chart">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={monthlyRevenueData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#C0C9C3" />
-                      <XAxis dataKey="month" />
-                      <YAxis />
-                      <Tooltip formatter={(value) => formatMoney(Number(value))} />
-                      <Bar dataKey="revenue" name="Revenue" fill="#50625B" radius={[4, 4, 0, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </ChartCard>
-
-              <ChartCard title="Waste Category Distribution" description="Collected weight by saved category name" empty={overview.categoryDistribution.length === 0}>
-                <div className="h-72" role="img" aria-label="Waste category distribution pie chart">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie data={overview.categoryDistribution} dataKey="totalWeight" nameKey="category" cx="50%" cy="50%" outerRadius="72%">
-                        {overview.categoryDistribution.map((item, index) => (
-                          <Cell key={item.category} fill={CHART_COLORS[index % CHART_COLORS.length]} />
-                        ))}
-                      </Pie>
-                      <Tooltip formatter={(value) => `${Number(value).toFixed(3)} kg`} />
-                      <Legend />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-              </ChartCard>
-
-              <ChartCard title="Recycled vs Non-Recycled Waste" description="Recycling record weight totals" empty={!hasRecycledData}>
-                <div className="h-72" role="img" aria-label="Recycled and non-recycled waste pie chart">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie data={recycledData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius="72%">
-                        <Cell fill="#1B4D3E" />
-                        <Cell fill="#D97736" />
-                      </Pie>
-                      <Tooltip formatter={(value) => `${Number(value).toFixed(3)} kg`} />
-                      <Legend />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-              </ChartCard>
-
-              <ChartCard title="Collection Request Status Distribution" description="All requests grouped by current workflow status" empty={overview.statusDistribution.length === 0}>
-                <div className="h-72" role="img" aria-label="Collection request status distribution bar chart">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={overview.statusDistribution} layout="vertical" margin={{ left: 18 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#C0C9C3" />
-                      <XAxis type="number" allowDecimals={false} />
-                      <YAxis type="category" dataKey="status" width={130} />
-                      <Tooltip />
-                      <Bar dataKey="value" name="Requests" fill="#003629" radius={[0, 4, 4, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </ChartCard>
-
-              <ChartCard title="Area-wise Collection Statistics" description="Actual collected weight and request count by pickup area" empty={overview.areaStats.length === 0}>
-                <div className="h-72" role="img" aria-label="Area-wise collection statistics bar chart">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={overview.areaStats}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#C0C9C3" />
-                      <XAxis dataKey="area" />
-                      <YAxis />
-                      <Tooltip />
-                      <Bar dataKey="totalWeight" name="Collected kg" fill="#50625B" radius={[4, 4, 0, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </ChartCard>
+            <section
+              ref={chartSectionRef}
+              aria-label="Admin dashboard charts"
+            >
+              {shouldLoadCharts ? (
+                <AdminDashboardCharts overview={overview} months={months} />
+              ) : (
+                <DashboardChartsSkeleton />
+              )}
             </section>
 
             <section className="card border border-base-300 bg-base-100 shadow-sm" aria-label="Recycling center performance">
@@ -335,6 +214,6 @@ export default function AdminDashboardPage() {
           </>
         ) : null}
       </div>
-    </main>
+    </>
   );
 }

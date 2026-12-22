@@ -1,5 +1,7 @@
 "use client";
 
+import { Fragment } from "react";
+
 interface TablePaginationProps {
   page: number;
   limit: number;
@@ -22,6 +24,22 @@ export default function TablePagination({
 }: TablePaginationProps) {
   const firstItem = total === 0 ? 0 : (page - 1) * limit + 1;
   const lastItem = Math.min(page * limit, total);
+  const visiblePages = new Set([1, totalPages]);
+
+  for (let pageNumber = Math.max(2, page - 1); pageNumber <= Math.min(totalPages - 1, page + 1); pageNumber += 1) {
+    visiblePages.add(pageNumber);
+  }
+  if (page <= 3) {
+    for (let pageNumber = 2; pageNumber <= Math.min(totalPages - 1, 4); pageNumber += 1) {
+      visiblePages.add(pageNumber);
+    }
+  }
+  if (page >= totalPages - 2) {
+    for (let pageNumber = Math.max(2, totalPages - 3); pageNumber < totalPages; pageNumber += 1) {
+      visiblePages.add(pageNumber);
+    }
+  }
+  const pageNumbers = [...visiblePages].filter((pageNumber) => pageNumber >= 1 && pageNumber <= totalPages).sort((a, b) => a - b);
 
   return (
     <div className="flex flex-col gap-3 border-t border-base-300 p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -31,7 +49,10 @@ export default function TablePagination({
           : `Showing ${firstItem}–${lastItem} of ${total}`}
       </p>
 
-      <nav aria-label={`${itemLabel} pagination`} className="flex items-center gap-2">
+      <nav
+        aria-label={`${itemLabel} pagination`}
+        className="max-w-full overflow-x-auto pb-1 sm:pb-0"
+      >
         <div className="join">
           <button
             type="button"
@@ -42,10 +63,14 @@ export default function TablePagination({
           >
             Prev
           </button>
-          {Array.from({ length: totalPages }, (_, index) => index + 1).map(
-            (pageNumber) => (
+          {pageNumbers.map((pageNumber, index) => (
+            <Fragment key={pageNumber}>
+              {index > 0 && pageNumber - pageNumbers[index - 1] > 1 && (
+                <span className="btn btn-disabled btn-sm join-item" aria-hidden="true">
+                  …
+                </span>
+              )}
               <button
-                key={pageNumber}
                 type="button"
                 className={`btn join-item btn-sm ${pageNumber === page ? "btn-primary" : ""}`}
                 onClick={() => onPageChange(pageNumber)}
@@ -55,8 +80,8 @@ export default function TablePagination({
               >
                 {pageNumber}
               </button>
-            )
-          )}
+            </Fragment>
+          ))}
           <button
             type="button"
             className="btn join-item btn-sm"

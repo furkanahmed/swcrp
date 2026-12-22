@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import {
@@ -108,34 +108,18 @@ export default function CustomerRequestsPage() {
   const hasFilters = search.trim() !== "" || status !== "all";
 
   return (
-    <div className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Customer
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold">My Collection Requests</h1>
-            <p className="mt-1 text-sm text-base-content/70">
-              Review request progress, pickup details, and payment status.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 sm:self-start">
-            <Link href="/dashboard" prefetch={false} className="btn btn-outline btn-sm">
-              Back to dashboard
-            </Link>
-            <Link href="/dashboard/payments" prefetch={false} className="btn btn-outline btn-sm">
-              Payment history
-            </Link>
-            <Link href="/dashboard/request-pickup" prefetch={false} className="btn btn-primary btn-sm">
-              Request pickup
-            </Link>
-            <NotificationBell />
-          </div>
-        </div>
-      </header>
+    <>
+      <DashboardPageHeader
+        title="My Collection Requests"
+        description="Review request progress, pickup details, and payment status."
+        actions={
+          <Link href="/dashboard/request-pickup" prefetch={false} className="btn btn-primary btn-sm">
+            Request pickup
+          </Link>
+        }
+      />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <div>
         {loadError && (
           <div role="alert" className="alert alert-error mb-4">
             <span className="flex-1">{loadError}</span>
@@ -327,7 +311,7 @@ export default function CustomerRequestsPage() {
             )}
           </div>
         </section>
-      </main>
-    </div>
+      </div>
+    </>
   );
 }

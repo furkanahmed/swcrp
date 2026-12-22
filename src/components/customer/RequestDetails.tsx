@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import CancelRequestModal from "@/components/customer/CancelRequestModal";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import { apiFetch } from "@/lib/api";
 import {
   canCancelRequest,
@@ -171,44 +170,32 @@ export default function RequestDetails({ requestId }: RequestDetailsProps) {
   }
 
   return (
-    <div className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Customer
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold">Request details</h1>
-            <p className="mt-1 font-mono text-sm text-base-content/70">
-              {request?.requestNumber ?? "Collection request"}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 sm:self-start">
-            <Link href="/dashboard/requests" prefetch={false} className="btn btn-outline btn-sm">
-              Back to my requests
-            </Link>
-            <Link href="/dashboard/payments" prefetch={false} className="btn btn-outline btn-sm">
-              Payment history
-            </Link>
-            {request && canCancelRequest(request.status) && (
-              <button
-                type="button"
-                className="btn btn-error btn-sm"
-                disabled={cancelPending}
-                onClick={() => {
-                  setCancelError("");
-                  setCancelOpen(true);
-                }}
-              >
-                Cancel request
-              </button>
-            )}
-            <NotificationBell />
-          </div>
-        </div>
-      </header>
+    <>
+      <DashboardPageHeader
+        title="Request details"
+        description={
+          <span className="font-mono">
+            {request?.requestNumber ?? "Collection request"}
+          </span>
+        }
+        actions={
+          request && canCancelRequest(request.status) ? (
+            <button
+              type="button"
+              className="btn btn-error btn-sm"
+              disabled={cancelPending}
+              onClick={() => {
+                setCancelError("");
+                setCancelOpen(true);
+              }}
+            >
+              Cancel request
+            </button>
+          ) : undefined
+        }
+      />
 
-      <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
+      <div className="space-y-5">
         {feedback && (
           <div role="status" className="alert alert-success">
             <span>{feedback}</span>
@@ -538,7 +525,7 @@ export default function RequestDetails({ requestId }: RequestDetailsProps) {
             </div>
           </>
         ) : null}
-      </main>
+      </div>
 
       {cancelOpen && request && (
         <CancelRequestModal
@@ -549,6 +536,6 @@ export default function RequestDetails({ requestId }: RequestDetailsProps) {
           onConfirm={confirmCancel}
         />
       )}
-    </div>
+    </>
   );
 }

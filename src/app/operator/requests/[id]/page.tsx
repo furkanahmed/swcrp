@@ -18,10 +18,10 @@ export default function OperatorRequestDetailsPage(
   return (
     <Suspense
       fallback={
-        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6" aria-busy="true">
-          <div className="skeleton h-8 w-64" />
+        <div className="min-w-0 space-y-5" aria-busy="true">
+          <div className="skeleton h-8 w-64 max-w-full" />
           <div className="mt-5 skeleton h-48 w-full" />
-        </main>
+        </div>
       }
     >
       <OperatorRequestDetailsRoute {...props} />

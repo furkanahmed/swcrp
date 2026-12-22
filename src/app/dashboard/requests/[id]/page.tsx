@@ -14,10 +14,10 @@ export default function CustomerRequestDetailsPage(props: CustomerRequestDetails
   return (
     <Suspense
       fallback={
-        <main className="mx-auto max-w-7xl space-y-4 px-4 py-8 sm:px-6" aria-busy="true">
-          <div className="skeleton h-8 w-64" />
+        <div className="space-y-4" aria-busy="true">
+          <div className="skeleton h-9 w-64 max-w-full" />
           <div className="skeleton h-40 w-full" />
-        </main>
+        </div>
       }
     >
       <RequestDetailsRoute {...props} />

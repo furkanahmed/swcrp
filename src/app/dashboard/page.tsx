@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import { apiFetch } from "@/lib/api";
 import { requestStatusBadgeClass, requestStatusLabel } from "@/lib/requestStatus";
 import { formatDateOnly, formatMoney } from "@/lib/requestValidation";
@@ -103,31 +103,18 @@ export default function CustomerDashboardPage() {
   const statusTotal = overview?.statusOverview.reduce((sum, item) => sum + item.count, 0) ?? 0;
 
   return (
-    <div className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Customer
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold">Dashboard Overview</h1>
-            <p className="mt-1 text-sm text-base-content/70">
-              Track your collection requests, payments, and recycling activity.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 sm:self-start">
-            <Link href="/dashboard/request-pickup" prefetch={false} className="btn btn-primary btn-sm">
-              Request pickup
-            </Link>
-            <Link href="/dashboard/requests" prefetch={false} className="btn btn-outline btn-sm">
-              My requests
-            </Link>
-            <NotificationBell />
-          </div>
-        </div>
-      </header>
+    <>
+      <DashboardPageHeader
+        title="Dashboard Overview"
+        description="Track your collection requests, payments, and recycling activity."
+        actions={
+          <Link href="/dashboard/request-pickup" prefetch={false} className="btn btn-primary btn-sm">
+            Request pickup
+          </Link>
+        }
+      />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <div>
         {loadError && (
           <div role="alert" className="alert alert-error mb-4">
             <span className="flex-1">{loadError}</span>
@@ -166,8 +153,8 @@ export default function CustomerDashboardPage() {
               </div>
             </section>
 
-            <div className="grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
-              <section className="card border border-base-300 bg-base-100 shadow-sm">
+            <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)]">
+              <section className="card min-w-0 border border-base-300 bg-base-100 shadow-sm">
                 <div className="card-body p-0">
                   <div className="border-b border-base-300 p-4">
                     <h2 className="text-lg font-semibold">Recent collection requests</h2>
@@ -233,7 +220,7 @@ export default function CustomerDashboardPage() {
                 </div>
               </section>
 
-              <section className="card border border-base-300 bg-base-100 shadow-sm">
+              <section className="card min-w-0 border border-base-300 bg-base-100 shadow-sm">
                 <div className="card-body">
                   <h2 className="text-lg font-semibold">Request status overview</h2>
                   {statusTotal === 0 ? (
@@ -266,7 +253,7 @@ export default function CustomerDashboardPage() {
             </div>
           </div>
         ) : null}
-      </main>
-    </div>
+      </div>
+    </>
   );
 }

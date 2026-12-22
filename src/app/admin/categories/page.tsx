@@ -5,7 +5,7 @@ import Image from "next/image";
 import CategoryDetailsModal from "@/components/admin/CategoryDetailsModal";
 import CategoryFormModal from "@/components/admin/CategoryFormModal";
 import DeleteCategoryModal from "@/components/admin/DeleteCategoryModal";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import type { Category, CategoryPagination } from "@/types/category";
@@ -143,28 +143,18 @@ export default function AdminCategoriesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Admin
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold">Waste Categories</h1>
-            <p className="mt-1 text-sm text-base-content/70">
-              Manage the waste categories customers can request for pickup.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 sm:self-start">
-            <button type="button" className="btn btn-primary" onClick={openCreateModal}>
-              + Add category
-            </button>
-            <NotificationBell />
-          </div>
-        </div>
-      </header>
+    <>
+      <DashboardPageHeader
+        title="Waste Categories"
+        description="Manage the waste categories customers can request for pickup."
+        actions={
+          <button type="button" className="btn btn-primary" onClick={openCreateModal}>
+            + Add category
+          </button>
+        }
+      />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <div>
         {feedback && (
           <div
             role={feedback.type === "error" ? "alert" : "status"}
@@ -415,7 +405,7 @@ export default function AdminCategoriesPage() {
             />
           </div>
         </section>
-      </main>
+      </div>
 
       {formOpen && (
         <CategoryFormModal
@@ -443,6 +433,6 @@ export default function AdminCategoriesPage() {
           onDeleted={handleDeleted}
         />
       )}
-    </div>
+    </>
   );
 }

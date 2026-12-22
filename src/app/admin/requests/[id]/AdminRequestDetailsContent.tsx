@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import Modal from "@/components/ui/Modal";
 import { apiFetch } from "@/lib/api";
 import {
@@ -127,20 +127,35 @@ export default function AdminRequestDetailsContent({ requestId }: { requestId: s
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        <div className="skeleton h-10 w-64" />
-        <div className="mt-5 grid gap-4 lg:grid-cols-3">
+      <>
+        <DashboardPageHeader
+          title="Request details"
+          actions={
+            <Link href="/admin/requests" prefetch={false} className="btn btn-outline btn-sm">
+              Back to requests
+            </Link>
+          }
+        />
+        <div className="grid gap-4 lg:grid-cols-3" aria-busy="true">
           {Array.from({ length: 3 }, (_, index) => (
             <div key={index} className="skeleton h-48 w-full" />
           ))}
         </div>
-      </div>
+      </>
     );
   }
 
   if (loadError || !request) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <>
+        <DashboardPageHeader
+          title="Request details"
+          actions={
+            <Link href="/admin/requests" prefetch={false} className="btn btn-outline btn-sm">
+              Back to requests
+            </Link>
+          }
+        />
         <div role="alert" className="alert alert-error">
           <span className="flex-1">{loadError || "Request not found."}</span>
           <button
@@ -151,7 +166,7 @@ export default function AdminRequestDetailsContent({ requestId }: { requestId: s
             Try again
           </button>
         </div>
-      </div>
+      </>
     );
   }
 
@@ -160,25 +175,16 @@ export default function AdminRequestDetailsContent({ requestId }: { requestId: s
   );
 
   return (
-    <div className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Admin
-            </p>
-            <h1 className="mt-1 font-mono text-2xl font-semibold">{request.requestNumber}</h1>
-          </div>
-          <div className="flex items-center gap-2">
-            <Link href="/admin/requests" prefetch={false} className="btn btn-outline btn-sm">
-              Back to requests
-            </Link>
-            <NotificationBell />
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+    <>
+      <DashboardPageHeader
+        title={<span className="break-all font-mono">{request.requestNumber}</span>}
+        description="Collection request details"
+        actions={
+          <Link href="/admin/requests" prefetch={false} className="btn btn-outline btn-sm">
+            Back to requests
+          </Link>
+        }
+      />
         {feedback && (
           <div role="status" className="alert alert-success mb-4">
             <span className="flex-1">{feedback}</span>
@@ -361,8 +367,6 @@ export default function AdminRequestDetailsContent({ requestId }: { requestId: s
             </div>
           </div>
         </section>
-      </main>
-
       {approveOpen && (
         <Modal title="Approve and assign operator" onClose={() => setApproveOpen(false)}>
           <div>
@@ -469,6 +473,6 @@ export default function AdminRequestDetailsContent({ requestId }: { requestId: s
           </div>
         </Modal>
       )}
-    </div>
+    </>
   );
 }

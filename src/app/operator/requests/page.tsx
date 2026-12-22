@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import { formatDateOnly } from "@/lib/requestValidation";
@@ -88,28 +88,11 @@ export default function OperatorRequestsPage() {
   const hasFilters = search.trim() !== "" || status !== "all";
 
   return (
-    <main className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Operator
-            </p>
-            <NotificationBell />
-          </div>
-          <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-            <h1 className="text-2xl font-semibold">My Assigned Requests</h1>
-            <Link className="link text-sm" href="/operator/recycling">
-              Recycling queue →
-            </Link>
-          </div>
-          <p className="mt-1 text-sm text-base-content/70">
-            Schedule and collect only the requests assigned to you.
-          </p>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+    <>
+      <DashboardPageHeader
+        title="My Assigned Requests"
+        description="Schedule and collect only the requests assigned to you."
+      />
         {error && (
           <div role="alert" className="alert alert-error mb-4">
             <span>{error}</span>
@@ -278,7 +261,6 @@ export default function OperatorRequestsPage() {
             )}
           </div>
         </section>
-      </div>
-    </main>
+    </>
   );
 }

@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import { apiFetch } from "@/lib/api";
 
 interface CustomerProfile {
@@ -171,28 +170,13 @@ export default function CustomerProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Customer
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold">My Profile</h1>
-            <p className="mt-1 text-sm text-base-content/70">
-              View and update your customer profile.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 sm:self-start">
-            <Link href="/dashboard" prefetch={false} className="btn btn-outline btn-sm">
-              Back to dashboard
-            </Link>
-            <NotificationBell />
-          </div>
-        </div>
-      </header>
+    <>
+      <DashboardPageHeader
+        title="My Profile"
+        description="View and update your customer profile."
+      />
 
-      <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+      <div>
         {loadError && (
           <div role="alert" className="alert alert-error">
             <span>{loadError}</span>
@@ -324,7 +308,7 @@ export default function CustomerProfilePage() {
             </div>
           </form>
         ) : null}
-      </main>
-    </div>
+      </div>
+    </>
   );
 }

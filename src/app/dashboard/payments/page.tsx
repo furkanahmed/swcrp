@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import Modal from "@/components/ui/Modal";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
@@ -130,31 +130,13 @@ export default function CustomerPaymentsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Customer
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold">Payment History</h1>
-            <p className="mt-1 text-sm text-base-content/70">
-              Review your payment attempts, receipts, and verification status.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 sm:self-start">
-            <Link href="/dashboard" prefetch={false} className="btn btn-outline btn-sm">
-              Back to dashboard
-            </Link>
-            <Link href="/dashboard/requests" prefetch={false} className="btn btn-outline btn-sm">
-              My requests
-            </Link>
-            <NotificationBell />
-          </div>
-        </div>
-      </header>
+    <>
+      <DashboardPageHeader
+        title="Payment History"
+        description="Review your payment attempts, receipts, and verification status."
+      />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <div>
         {loadError && (
           <div role="alert" className="alert alert-error mb-4">
             <span className="flex-1">{loadError}</span>
@@ -265,7 +247,7 @@ export default function CustomerPaymentsPage() {
             )}
           </div>
         </section>
-      </main>
+      </div>
 
       {detailsOpen && (
         <Modal title="Payment details" onClose={closeDetails}>
@@ -343,6 +325,6 @@ export default function CustomerPaymentsPage() {
           ) : null}
         </Modal>
       )}
-    </div>
+    </>
   );
 }

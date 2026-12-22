@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import OperatorRecyclingSection from "@/components/operator/OperatorRecyclingSection";
 import { apiFetch } from "@/lib/api";
 import {
@@ -289,55 +289,57 @@ export default function OperatorRequestDetailsContent({
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-base-200 p-6" aria-busy="true">
-        <div className="mx-auto max-w-6xl space-y-4">
+      <>
+        <DashboardPageHeader
+          title="Request details"
+          actions={
+            <Link className="btn btn-outline btn-sm" href="/operator/requests">
+              Back to assigned requests
+            </Link>
+          }
+        />
+        <div className="space-y-4" aria-busy="true">
           <div className="skeleton h-10 w-64" />
           <div className="skeleton h-64 w-full" />
         </div>
-      </main>
+      </>
     );
   }
 
   if (!request) {
     return (
-      <main className="min-h-screen bg-base-200 p-6">
-        <div className="mx-auto max-w-3xl">
-          <div role="alert" className="alert alert-error">
-            <span>{error || "Assigned request not found."}</span>
-          </div>
-          <Link className="btn btn-primary mt-4" href="/operator/requests">
-            Back to assigned requests
-          </Link>
+      <>
+        <DashboardPageHeader
+          title="Request details"
+          actions={
+            <Link className="btn btn-outline btn-sm" href="/operator/requests">
+              Back to assigned requests
+            </Link>
+          }
+        />
+        <div role="alert" className="alert alert-error">
+          <span>{error || "Assigned request not found."}</span>
         </div>
-      </main>
+      </>
     );
   }
 
   return (
-    <main className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-4">
-              <Link className="link text-sm" href="/operator/requests">
-                ← My assigned requests
-              </Link>
-              <Link className="link text-sm" href="/operator/recycling">
-                Recycling queue →
-              </Link>
-            </div>
-            <NotificationBell />
-          </div>
-          <div className="mt-2 flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-semibold">{request.requestNumber}</h1>
-            <span className={`badge ${requestStatusBadgeClass(request.status)}`}>
-              {requestStatusLabel(request.status)}
-            </span>
-          </div>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+    <>
+      <DashboardPageHeader
+        title={<span className="break-all font-mono">{request.requestNumber}</span>}
+        description={
+          <span className={`badge ${requestStatusBadgeClass(request.status)}`}>
+            {requestStatusLabel(request.status)}
+          </span>
+        }
+        actions={
+          <Link className="btn btn-outline btn-sm" href="/operator/requests">
+            Back to assigned requests
+          </Link>
+        }
+      />
+      <div className="space-y-5">
         {error && (
           <div role="alert" className="alert alert-error mb-4">
             <span>{error}</span>
@@ -645,6 +647,6 @@ export default function OperatorRequestDetailsContent({
           </div>
         )}
       </div>
-    </main>
+    </>
   );
 }

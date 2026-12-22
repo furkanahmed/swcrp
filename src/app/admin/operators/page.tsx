@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import DeleteOperatorModal from "@/components/admin/DeleteOperatorModal";
 import OperatorDetailsModal from "@/components/admin/OperatorDetailsModal";
 import OperatorFormModal from "@/components/admin/OperatorFormModal";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import type { Operator } from "@/types/operator";
@@ -185,28 +185,16 @@ export default function AdminOperatorsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Admin
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold">Operators</h1>
-            <p className="mt-1 text-sm text-base-content/70">
-              Create and manage operator accounts for waste collection requests.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 sm:self-start">
-            <button type="button" className="btn btn-primary" onClick={openCreateModal}>
-              + Add operator
-            </button>
-            <NotificationBell />
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+    <>
+      <DashboardPageHeader
+        title="Operators"
+        description="Create and manage operator accounts for waste collection requests."
+        actions={
+          <button type="button" className="btn btn-primary" onClick={openCreateModal}>
+            + Add operator
+          </button>
+        }
+      />
         {feedback && (
           <div
             role={feedback.type === "error" ? "alert" : "status"}
@@ -450,8 +438,6 @@ export default function AdminOperatorsPage() {
             />
           </div>
         </section>
-      </main>
-
       {formOpen && (
         <OperatorFormModal
           key={editingOperator?._id ?? "new"}
@@ -478,6 +464,6 @@ export default function AdminOperatorsPage() {
           onDeleted={handleDeleted}
         />
       )}
-    </div>
+    </>
   );
 }

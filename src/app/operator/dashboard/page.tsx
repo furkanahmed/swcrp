@@ -1,25 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Legend,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import { apiFetch } from "@/lib/api";
 import type { OperatorOverview } from "@/types/operator";
 
-const CHART_COLORS = ["#003629", "#50625B", "#D97736", "#8ABDA9", "#753400"];
+const OperatorDashboardCharts = dynamic(
+  () => import("@/components/operator/OperatorDashboardCharts"),
+  { ssr: false, loading: DashboardChartsSkeleton }
+);
 
 function formatWeight(value: number): string {
   return `${value.toFixed(3)} kg`;
@@ -62,33 +52,20 @@ function DashboardSkeleton() {
   );
 }
 
-function ChartCard({
-  title,
-  description,
-  empty,
-  children,
-}: {
-  title: string;
-  description: string;
-  empty: boolean;
-  children: React.ReactNode;
-}) {
+function DashboardChartsSkeleton() {
   return (
-    <section className="card border border-base-300 bg-base-100 shadow-sm">
-      <div className="card-body">
-        <div>
-          <h2 className="text-lg font-semibold">{title}</h2>
-          <p className="text-sm text-base-content/70">{description}</p>
-        </div>
-        {empty ? (
-          <div className="flex min-h-64 items-center justify-center text-center text-sm text-base-content/70">
-            Not enough collection data to display this chart yet.
+    <div className="grid gap-6 lg:grid-cols-2" aria-hidden="true">
+      {Array.from({ length: 3 }, (_, index) => (
+        <div key={index} className={index === 2 ? "lg:col-span-2" : ""}>
+          <div className="card border border-base-300 bg-base-100 shadow-sm">
+            <div className="card-body">
+              <div className="skeleton h-5 w-48" />
+              <div className="skeleton mt-5 h-64 w-full" />
+            </div>
           </div>
-        ) : (
-          children
-        )}
-      </div>
-    </section>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -98,6 +75,31 @@ export default function OperatorDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
+  const [shouldLoadCharts, setShouldLoadCharts] = useState(false);
+  const chartSectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = chartSectionRef.current;
+    if (!section) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      const timeoutId = window.setTimeout(() => setShouldLoadCharts(true), 0);
+      return () => window.clearTimeout(timeoutId);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadCharts(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [overview]);
 
   useEffect(() => {
     let cancelled = false;
@@ -134,25 +136,6 @@ export default function OperatorDashboardPage() {
     };
   }, [refreshKey]);
 
-  const collectionStatsByMonth = new Map(
-    (overview?.monthlyCollectionStats ?? []).map((item) => [item.month, item])
-  );
-  const collectionChartData = months.map(({ month, label }) => {
-    const stats = collectionStatsByMonth.get(month);
-    return {
-      month: label,
-      collected: stats?.collectedRequests ?? 0,
-      completed: stats?.completedRequests ?? 0,
-    };
-  });
-  const weightByMonth = new Map(
-    (overview?.monthlyWasteWeight ?? []).map((item) => [item.month, item.totalWeight])
-  );
-  const wasteChartData = months.map(({ month, label }) => ({
-    month: label,
-    totalWeight: weightByMonth.get(month) ?? 0,
-  }));
-
   const cards = overview
     ? [
         { label: "Total Assigned Requests", value: overview.totalAssignedRequests, icon: "assignment" },
@@ -162,37 +145,13 @@ export default function OperatorDashboardPage() {
         { label: "Completed Requests", value: overview.completedRequests, icon: "task_alt" },
       ]
     : [];
-  const hasCollectionStats = collectionChartData.some(
-    (item) => item.collected > 0 || item.completed > 0
-  );
-  const hasWasteStats = wasteChartData.some((item) => item.totalWeight > 0);
-
   return (
-    <main className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Operator
-            </p>
-            <div className="flex flex-wrap items-center gap-2">
-              <Link className="btn btn-outline btn-sm" href="/operator/requests">
-                Assigned requests
-              </Link>
-              <Link className="btn btn-outline btn-sm" href="/operator/recycling">
-                Recycling queue
-              </Link>
-              <NotificationBell />
-            </div>
-          </div>
-          <h1 className="mt-2 text-2xl font-semibold">Dashboard Overview</h1>
-          <p className="mt-1 text-sm text-base-content/70">
-            Collection activity and waste totals for requests assigned to you.
-          </p>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+    <>
+      <DashboardPageHeader
+        title="Dashboard Overview"
+        description="Collection activity and waste totals for requests assigned to you."
+      />
+      <div className="space-y-6">
         {error && (
           <div role="alert" className="alert alert-error">
             <span className="flex-1">{error}</span>
@@ -255,85 +214,20 @@ export default function OperatorDashboardPage() {
               </div>
             </section>
 
-            <section className="grid gap-6 lg:grid-cols-2" aria-label="Collection charts">
-              <ChartCard
-                title="Collection Statistics"
-                description="Collected and completed assigned requests by collection month"
-                empty={!hasCollectionStats}
-              >
-                <div className="h-72 min-w-0" role="img" aria-label="Monthly collection statistics bar chart">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={collectionChartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#C0C9C3" />
-                      <XAxis dataKey="month" />
-                      <YAxis allowDecimals={false} />
-                      <Tooltip />
-                      <Legend />
-                      <Bar dataKey="collected" name="Collected" fill="#003629" radius={[4, 4, 0, 0]} />
-                      <Bar dataKey="completed" name="Completed" fill="#D97736" radius={[4, 4, 0, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </ChartCard>
-
-              <ChartCard
-                title="Waste Category Distribution"
-                description="Actual collected weight by waste category"
-                empty={overview.categoryDistribution.length === 0}
-              >
-                <div className="h-72 min-w-0" role="img" aria-label="Collected waste weight by category pie chart">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={overview.categoryDistribution}
-                        dataKey="totalWeight"
-                        nameKey="category"
-                        cx="50%"
-                        cy="50%"
-                        outerRadius="72%"
-                      >
-                        {overview.categoryDistribution.map((item, index) => (
-                          <Cell
-                            key={item.category}
-                            fill={CHART_COLORS[index % CHART_COLORS.length]}
-                          />
-                        ))}
-                      </Pie>
-                      <Tooltip formatter={(value) => formatWeight(Number(value))} />
-                      <Legend />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-              </ChartCard>
-
-              <div className="lg:col-span-2">
-                <ChartCard
-                  title="Collected Waste Weight"
-                  description="Actual waste collected each month over the last six months"
-                  empty={!hasWasteStats}
-                >
-                  <div className="h-72 min-w-0" role="img" aria-label="Monthly collected waste weight bar chart">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={wasteChartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#C0C9C3" />
-                        <XAxis dataKey="month" />
-                        <YAxis />
-                        <Tooltip formatter={(value) => formatWeight(Number(value))} />
-                        <Bar
-                          dataKey="totalWeight"
-                          name="Collected weight"
-                          fill="#50625B"
-                          radius={[4, 4, 0, 0]}
-                        />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
-                </ChartCard>
-              </div>
+            <section ref={chartSectionRef} aria-label="Collection charts">
+              {shouldLoadCharts ? (
+                <OperatorDashboardCharts
+                  overview={overview}
+                  months={months}
+                  formatWeight={formatWeight}
+                />
+              ) : (
+                <DashboardChartsSkeleton />
+              )}
             </section>
           </>
         ) : null}
       </div>
-    </main>
+    </>
   );
 }

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import AreaDetailsModal from "@/components/admin/AreaDetailsModal";
 import AreaFormModal from "@/components/admin/AreaFormModal";
 import DeleteAreaModal from "@/components/admin/DeleteAreaModal";
-import NotificationBell from "@/components/notifications/NotificationBell";
+import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import TablePagination from "@/components/ui/TablePagination";
 import { apiFetch } from "@/lib/api";
 import type { Area } from "@/types/area";
@@ -144,28 +144,18 @@ export default function AdminAreasPage() {
   }
 
   return (
-    <div className="min-h-screen bg-base-200">
-      <header className="border-b border-base-300 bg-base-100">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              EcoCollect Admin
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold">Service Areas</h1>
-            <p className="mt-1 text-sm text-base-content/70">
-              Manage the service areas where customers can request waste pickup.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 sm:self-start">
-            <button type="button" className="btn btn-primary" onClick={openCreateModal}>
-              + Add area
-            </button>
-            <NotificationBell />
-          </div>
-        </div>
-      </header>
+    <>
+      <DashboardPageHeader
+        title="Service Areas"
+        description="Manage the service areas where customers can request waste pickup."
+        actions={
+          <button type="button" className="btn btn-primary" onClick={openCreateModal}>
+            + Add area
+          </button>
+        }
+      />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <div>
         {feedback && (
           <div
             role={feedback.type === "error" ? "alert" : "status"}
@@ -386,7 +376,7 @@ export default function AdminAreasPage() {
             />
           </div>
         </section>
-      </main>
+      </div>
 
       {formOpen && (
         <AreaFormModal
@@ -414,6 +404,6 @@ export default function AdminAreasPage() {
           onDeleted={handleDeleted}
         />
       )}
-    </div>
+    </>
   );
 }
