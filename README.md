@@ -20,6 +20,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## End-to-end tests
+
+Playwright tests live in `e2e/`. They run against the built frontend and the
+Express backend (Stripe test mode) and clean up their temporary users after the
+run. See [`e2e/README.md`](./e2e/README.md) for setup and the list of specs.
+
+```bash
+npm run test:e2e
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

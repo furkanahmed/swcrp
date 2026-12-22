@@ -12,6 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Playwright E2E tooling uses Node's CommonJS `require()` and is run by
+    // Playwright itself, not bundled with the Next.js app.
+    "e2e/**",
+    "playwright.config.js",
+    "test-results/**",
+    "playwright-report/**",
+    "blob-report/**",
   ]),
 ]);
 
