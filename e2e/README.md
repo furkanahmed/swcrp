@@ -50,6 +50,11 @@ Optional environment variables:
 - Stripe's hosted Checkout page renders its card fields inside nested
   `js.stripe.com` iframes; `stripe.js` finds those frames and, when Stripe
   offers local-currency conversion, switches the currency back to USD.
-- The Stripe webhook is not used here (the app verifies payments server-side via
-  `POST /api/payments/verify`); webhook signature handling is covered by the
-  backend unit tests.
+- The suite does not need the Stripe webhook: the app verifies payments
+  server-side via `POST /api/payments/verify`, so tests pass with an empty
+  `STRIPE_WEBHOOK_SECRET`. To watch real webhook delivery too, set
+  `STRIPE_WEBHOOK_SECRET` in `backend/.env` (from `stripe listen
+  --print-secret`) and keep this running in another terminal while testing
+  (Stripe CLI 1.57+ needs `--events`):
+  `stripe listen --events "checkout.session.completed,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed,checkout.session.expired" --forward-to http://localhost:5000/api/payments/webhook`.
+  A Checkout payment then logs `checkout.session.completed ... [200]` there.
