@@ -26,6 +26,7 @@ const PROTECTED_PATHS = [
   "/operator/dashboard",
   "/operator/requests",
   "/operator/recycling",
+  "/operator/profile",
   "/admin/dashboard",
   "/admin/requests",
   "/admin/operators",
