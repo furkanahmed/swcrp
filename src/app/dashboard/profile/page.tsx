@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import DashboardPageHeader from "@/components/dashboard/DashboardPageHeader";
 import { apiFetch } from "@/lib/api";
+import { validateProfileFields } from "@/lib/profileValidation";
 
 interface CustomerProfile {
   id: string;
@@ -67,19 +68,7 @@ export default function CustomerProfilePage() {
   }, []);
 
   function validate(): boolean {
-    const errors: Record<string, string> = {};
-    const cleanName = name.trim();
-    const cleanPhone = phone.trim();
-    if (cleanName.length < 2 || cleanName.length > 100) {
-      errors.name = "Name must be 2-100 characters.";
-    }
-    if (
-      cleanPhone.length < 6 ||
-      cleanPhone.length > 30 ||
-      !/^[0-9+\-\s()]+$/.test(cleanPhone)
-    ) {
-      errors.phone = "Enter a valid phone number with 6-30 characters.";
-    }
+    const errors = validateProfileFields({ name, phone });
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
   }

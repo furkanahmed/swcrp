@@ -1,5 +1,5 @@
 // One place for the sidebar navigation of the three role dashboards.
-// Profile links for Admin (T-39) and Operator (T-40) are added when those pages exist.
+// The Operator profile link (T-40) is added when that page exists.
 export type DashboardRole = "customer" | "admin" | "operator";
 
 export interface DashboardNavItem {
@@ -30,13 +30,14 @@ export const DASHBOARD_ROLES: Record<DashboardRole, DashboardRoleConfig> = {
   },
   admin: {
     label: "Admin",
-    profileHref: null,
+    profileHref: "/admin/profile",
     navItems: [
       { label: "Overview", href: "/admin/dashboard", icon: "dashboard", exact: true },
       { label: "Categories", href: "/admin/categories", icon: "category" },
       { label: "Service Areas", href: "/admin/areas", icon: "location_on" },
       { label: "Operators", href: "/admin/operators", icon: "engineering" },
       { label: "Collection Requests", href: "/admin/requests", icon: "assignment" },
+      { label: "Profile", href: "/admin/profile", icon: "person" },
     ],
   },
   operator: {
