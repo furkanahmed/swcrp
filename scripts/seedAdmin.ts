@@ -4,14 +4,14 @@ const email = process.env.ADMIN_EMAIL;
 const password = process.env.ADMIN_PASSWORD;
 
 if (!email || !password) {
-  console.error("Set ADMIN_EMAIL and ADMIN_PASSWORD in frontend/.env first.");
+  console.error("Set ADMIN_EMAIL and ADMIN_PASSWORD in frontend/.env.local first.");
   process.exit(1);
 }
 
 // Better Auth's own CLI hashes the password and runs database hooks, so the
 // seeded admin is compatible with normal email/password sign-in.
 const result = spawnSync(
-  "npx",
+  process.platform === "win32" ? "npx.cmd" : "npx",
   [
     "--yes",
     "auth@latest",
@@ -24,11 +24,9 @@ const result = spawnSync(
     process.env.ADMIN_NAME ?? "Admin",
     "--role",
     "admin",
-    "--data",
-    JSON.stringify({ phone: process.env.ADMIN_PHONE ?? "NOT_PROVIDED" }),
     "--yes",
   ],
-  { stdio: "inherit", shell: process.platform === "win32" }
+  { stdio: "inherit", shell: true }
 );
 
 if (result.error) {

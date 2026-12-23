@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test:e2e": "playwright test",
     "e2e:cleanup": "node e2e/cleanup.cjs",
-    "seed:admin": "node --env-file=.env --import tsx scripts/seedAdmin.ts",
+    "seed:admin": "node --env-file=.env.local --import tsx scripts/seedAdmin.ts",
     "auth:check": "npx --yes auth@latest check --config src/lib/auth.ts"
   },
   "dependencies": {
