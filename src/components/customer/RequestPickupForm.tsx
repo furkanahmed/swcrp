@@ -1327,11 +1327,11 @@ export default function RequestPickupForm({ onCreateAnother }: RequestPickupForm
                 </div>
               </section>
 
-              <div className="flex flex-col-reverse gap-3 border-t border-base-300 pt-4 sm:flex-row sm:items-center sm:justify-end">
-                <Link href="/dashboard" prefetch={false} className="btn btn-outline">
+              <div className="flex flex-col-reverse flex-wrap gap-3 pb-20 border-t border-base-300 pt-4 sm:flex-row sm:items-center sm:justify-end sm:pb-24 lg:pb-20">
+                <Link href="/dashboard" prefetch={false} className="btn btn-outline w-full sm:w-auto">
                   Back to dashboard
                 </Link>
-                <button type="button" className="btn btn-primary" onClick={onCreateAnother}>
+                <button type="button" className="btn btn-primary w-full sm:w-auto" onClick={onCreateAnother}>
                   Create another request
                 </button>
               </div>
