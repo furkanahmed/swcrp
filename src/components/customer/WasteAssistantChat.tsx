@@ -289,8 +289,8 @@ export default function WasteAssistantChat() {
       <button
         ref={toggleRef}
         type="button"
-        className="btn btn-primary gap-2 rounded-full px-3 shadow-lg sm:px-4"
-        aria-label={open ? "Close Waste Assistant" : "Open Waste Assistant"}
+        className="btn btn-primary h-12 w-12 rounded-full p-0 shadow-lg"
+        aria-label="Waste Assistant"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
@@ -309,7 +309,6 @@ export default function WasteAssistantChat() {
             d="M8 10.5h8M8 14h5m-6.5 5.5v-2.25A8.25 8.25 0 1 1 16.5 19l-3 1.5-2-1.5H6.5Z"
           />
         </svg>
-        <span className="hidden sm:inline">Waste Assistant</span>
       </button>
     </div>
   );
